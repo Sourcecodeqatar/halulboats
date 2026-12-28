@@ -1,0 +1,82 @@
+name: Deploy to sourcecode.qa
+
+# Pushes the site to the DigitalOcean droplet over SSH.
+# Nothing is built — this is a static site, so the repo contents
+# are the deployed artefact.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # lets you redeploy by hand from the Actions tab
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: rsync to droplet
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Load the deploy key
+        env:
+          SSH_KEY: ${{ secrets.DO_SSH_KEY }}
+          HOST: ${{ secrets.DO_HOST }}
+          PORT: ${{ secrets.DO_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${PORT:-22}" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload the site
+        env:
+          HOST: ${{ secrets.DO_HOST }}
+          USER: ${{ secrets.DO_USER }}
+          PATH_REMOTE: ${{ secrets.DO_PATH }}
+          PORT: ${{ secrets.DO_PORT }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "${PORT:-22}" "$USER@$HOST" "mkdir -p '$PATH_REMOTE'"
+          rsync -avz --delete \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude 'deploy/' \
+            --exclude '.gitignore' \
+            --exclude 'README.md' \
+            --exclude '.DS_Store' \
+            -e "ssh -i ~/.ssh/deploy_key -p ${PORT:-22}" \
+            ./ "$USER@$HOST:$PATH_REMOTE/"
+
+      - name: Set ownership and permissions
+        env:
+          HOST: ${{ secrets.DO_HOST }}
+          USER: ${{ secrets.DO_USER }}
+          PATH_REMOTE: ${{ secrets.DO_PATH }}
+          PORT: ${{ secrets.DO_PORT }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "${PORT:-22}" "$USER@$HOST" "
+            chown -R www-data:www-data '$PATH_REMOTE' 2>/dev/null || true
+            find '$PATH_REMOTE' -type d -exec chmod 755 {} \;
+            find '$PATH_REMOTE' -type f -exec chmod 644 {} \;
+          "
+
+      - name: Verify it is serving
+        env:
+          URL: ${{ secrets.DO_URL }}
+        run: |
+          if [ -z "$URL" ]; then
+            echo "DO_URL not set — skipping the live check."
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL")
+          echo "GET $URL -> $code"
+          [ "$code" = "200" ] || { echo "::error::Expected 200, got $code"; exit 1; }
+
+      - name: Clean up the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

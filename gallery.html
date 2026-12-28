@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery — Halul Boats</title>
+<meta name="description" content="Photo and video gallery from the Halul Boats yard in Doha — the fleet, the build, life on the water and the yard itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="is-sub">
+
+<div class="scrollbar" id="scrollbar" aria-hidden="true"></div>
+
+<header class="nav is-stuck" id="nav">
+  <div class="nav__in">
+    <a class="nav__brand" href="index.html" aria-label="Halul Boats, home">
+      <img class="lg-pale" src="img/logo-light.png" alt="Halul Boats">
+      <img class="lg-ink" src="img/logo-dark.png" alt="" aria-hidden="true">
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html#fleet">Fleet</a>
+      <a href="index.html#craft">Craft</a>
+      <a href="index.html#journey">Build</a>
+      <a href="index.html#service">Service</a>
+      <a href="gallery.html" class="is-cur">Gallery</a>
+      <a href="index.html#about">About</a>
+    </nav>
+    <div class="nav__act">
+      <button class="themer" id="themer" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.6 12H5M19 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+      <a class="btn btn--solid btn--sm" href="index.html#contact">Enquire</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobnav" id="mobnav" aria-label="Mobile">
+  <a href="index.html#fleet">Fleet</a>
+  <a href="index.html#craft">Craft</a>
+  <a href="index.html#journey">Build journey</a>
+  <a href="index.html#buildup">Layer by layer</a>
+  <a href="index.html#service">Service</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="index.html#about">About</a>
+  <a class="mobnav__tel mono" href="tel:+97470705351">+974 7070 5351</a>
+</nav>
+
+<!-- ============ PAGE HEAD ============ -->
+<section class="subhead">
+  <div class="wrap">
+    <nav class="crumb mono" aria-label="Breadcrumb"><a href="index.html">Halul Boats</a> <span>/</span> Gallery</nav>
+    <p class="eyebrow"><span class="eyebrow__rule"></span>Photo &amp; video</p>
+    <h1 class="h1sub">Five hundred hulls,<br>and the yard behind them.</h1>
+    <p class="lead">Boats on the water, details worth looking at closely, and the shed where all of it starts. Filter by what you want to see.</p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="sec galpage" id="gallery">
+  <div class="wrap">
+    <div class="galbar">
+      <div class="filters" id="galMedia" role="tablist" aria-label="Media type">
+        <button class="chip is-on" data-media="all" role="tab" aria-selected="true">Everything</button>
+        <button class="chip" data-media="photo" role="tab" aria-selected="false">Photos</button>
+        <button class="chip" data-media="video" role="tab" aria-selected="false">Video</button>
+      </div>
+      <div class="filters" id="galCat" aria-label="Category"></div>
+      <span class="galcount mono" id="galCount" aria-live="polite"></span>
+    </div>
+
+    <div class="galmason" id="galGrid"></div>
+    <p class="fleetempty" id="galEmpty" hidden>Nothing in that combination yet. <button class="lnk" data-media="all">Show everything</button></p>
+
+    <p class="fine galnote">Photography by the yard and by owners. More of the shed — lamination, fairing and fit-out — is being shot and will be added here.</p>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="sec sec--dark">
+  <div class="wrap">
+    <div class="sechead sechead--c">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>See one in the flesh</p>
+      <h2 class="h2">A photograph has never sold a hull.</h2>
+      <p class="lead">Stand next to one halfway through lamination, or take one out on the water. Both can be arranged.</p>
+      <p class="subcta">
+        <a class="btn btn--solid" href="index.html#contact">Arrange a visit <i class="arr"></i></a>
+        <a class="btn btn--ghost" href="index.html#downloads">Get the brochure <i class="arr"></i></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<div class="seascape seascape--sm" aria-hidden="true">
+  <svg class="sea__bg" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="seaSky" x1="0" y1="0" x2="0" y2="1">
+        <stop class="sea__sky0" offset="0"/><stop class="sea__sky1" offset="1"/>
+      </linearGradient>
+      <radialGradient id="seaGlow" cx=".5" cy=".5" r=".5">
+        <stop class="sea__glow0" offset="0"/><stop class="sea__glow1" offset="1"/>
+      </radialGradient>
+    </defs>
+    <rect x="0" y="0" width="1440" height="300" fill="url(#seaSky)"/>
+    <ellipse class="sea__sun" cx="1150" cy="100" rx="230" ry="155" fill="url(#seaGlow)"/>
+    <circle class="sea__disc" cx="1150" cy="96" r="25"/>
+    <path class="sea__horizon" d="M0,100h1440"/>
+  </svg>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot__end">
+    <span>© 2026 Halul Boats · 100% Qatari owned</span>
+    <a href="index.html">Back to the main site</a>
+    <a class="totop" href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Gallery viewer">
+  <button class="lb__x" id="lbX" aria-label="Close">&#10005;</button>
+  <button class="lb__n" id="lbP" aria-label="Previous">&#8249;</button>
+  <button class="lb__n lb__n--r" id="lbN" aria-label="Next">&#8250;</button>
+  <div class="lb__stage" id="lbStage"></div>
+  <p class="lb__cap mono" id="lbCap"></p>
+</div>
+
+<script src="js/gallery.js"></script>
+</body>
+</html>
