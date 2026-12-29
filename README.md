@@ -4,8 +4,8 @@ Static site. Hand-authored HTML, CSS and JavaScript. No framework, no build
 step, no database, no server-side runtime. The repository contents *are* the
 deployed artefact.
 
-Currently served at **https://sourcecode.qa/prototype/halulboats/** as a client
-preview.
+Client preview: **https://sourcecode.qa/prototypes/halulboats/**, hosted on
+Cloudflare.
 
 ```
 index.html        home page
@@ -16,16 +16,36 @@ js/gallery.js     gallery page behaviour
 img/              photography, model cards, logo (light + dark + mark)
 media/            hero video + poster, laminate build video + GIF
 files/            company profile and brochure PDFs (download gate)
-deploy/           nginx and Apache config snippets
+deploy/           nginx and Apache config snippets (droplet option)
+wrangler.jsonc    Cloudflare hosting: name, path and routes
+.assetsignore     files that are never published
+_headers          response headers (keeps the preview out of search)
 ```
 
 ---
 
-## Deployment
+## Deployment: Cloudflare
 
-Push to `main` → GitHub Actions rsyncs the site to the droplet.
-`.github/workflows/deploy.yml` does the work. You can also trigger it by hand
-from the **Actions** tab (*Deploy to sourcecode.qa* → *Run workflow*).
+The site is a static-assets Worker named `prototype-halulboats`. Only
+`/prototypes/halulboats` on sourcecode.qa goes to Cloudflare; the rest of the
+domain stays on the droplet. To deploy by hand:
+
+```bash
+npx wrangler@latest deploy
+```
+
+For automatic deploys, connect this repository to the Worker in the Cloudflare
+dashboard: *Workers & Pages* → `prototype-halulboats` → *Settings* → *Builds*.
+Leave the build command empty and use `npx wrangler deploy` as the deploy command.
+
+To publish another project, copy `wrangler.jsonc`, `.assetsignore` and
+`_headers` into its repository and replace `halulboats` with its name.
+
+## Deployment: droplet (optional, manual)
+
+Run *Deploy to sourcecode.qa* from the **Actions** tab. It no longer runs on push.
+
+`.github/workflows/deploy.yml` rsyncs the site to the droplet.
 
 ### One-time setup
 
@@ -73,13 +93,7 @@ into the `server { }` block for sourcecode.qa, **above** any catch-all
 `location /`, then `sudo nginx -t && sudo systemctl reload nginx`.
 Apache equivalent is in `deploy/apache-prototype.conf`.
 
-**4. Push.**
-
-```bash
-git push origin main
-```
-
-Watch it run under the **Actions** tab.
+**4. Run the workflow** from the **Actions** tab.
 
 ---
 

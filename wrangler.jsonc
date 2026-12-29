@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  // Client preview at https://sourcecode.qa/prototypes/halulboats/
+  // For another project, copy this file, .assetsignore and _headers,
+  // then change "halulboats" everywhere it appears.
+  "name": "prototype-halulboats",
+  "compatibility_date": "2026-12-17",
+  // Only these paths go to Cloudflare. The rest of sourcecode.qa stays on the droplet.
+  "routes": [
+    { "pattern": "sourcecode.qa/prototypes/halulboats", "zone_name": "sourcecode.qa" },
+    { "pattern": "sourcecode.qa/prototypes/halulboats/*", "zone_name": "sourcecode.qa" },
+    { "pattern": "www.sourcecode.qa/prototypes/halulboats", "zone_name": "sourcecode.qa" },
+    { "pattern": "www.sourcecode.qa/prototypes/halulboats/*", "zone_name": "sourcecode.qa" }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".",
+    "base_path": "/prototypes/halulboats"
+  }
+}
