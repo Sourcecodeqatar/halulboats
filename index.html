@@ -827,5 +827,25 @@
 </div>
 
 <script src="js/site.js"></script>
+
+<!-- client review: layout switcher -->
+<style>
+.lsw{position:fixed;left:18px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:2px;
+  padding:5px;border-radius:999px;background:rgba(10,14,18,.86);backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:"IBM Plex Mono",ui-monospace,monospace}
+.lsw span{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.42);padding:0 9px 0 11px}
+.lsw a{display:block;padding:7px 15px;border-radius:999px;font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.66);transition:.22s}
+.lsw a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.lsw a.on{background:#B11A49;color:#fff}
+@media (max-width:700px){.lsw{left:50%;transform:translateX(-50%);bottom:12px}.lsw span{display:none}}
+@media print{.lsw{display:none}}
+</style>
+<nav class="lsw" aria-label="Layout versions">
+  <span>Layout</span>
+  <a href="index.html" class="on">A</a>
+  <a href="layout-b.html">B</a>
+</nav>
 </body>
 </html>
