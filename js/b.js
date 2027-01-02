@@ -15,7 +15,8 @@ root.className += ' js';
 (function () {
   var KEY = 'halul-theme', btn = $('#thm');
   try { var v = localStorage.getItem(KEY); if (v === 'light' || v === 'dark') root.setAttribute('data-theme', v); } catch (e) {}
-  if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', 'dark');
+  var DEF = root.getAttribute('data-skin') === 'a' ? 'light' : 'dark';
+  if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', DEF);
   if (btn) btn.addEventListener('click', function () {
     var n = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', n);
