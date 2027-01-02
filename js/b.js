@@ -25,7 +25,7 @@ root.className += ' js';
 
 /* ---------------------------------------------------------- header, drawer, progress */
 (function () {
-  var hd = $('#hd'), prg = $('#prg'), brg = $('#brg'), drw = $('#drw');
+  var hd = $('#mast'), prg = $('#prg'), brg = $('#brg'), drw = $('#drw');
   function onScroll () {
     var y = scrollY, h = D.body.scrollHeight - innerHeight;
     if (hd) hd.classList.toggle('up', y > 40);

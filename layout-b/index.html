@@ -19,8 +19,8 @@
 </head>
 <body>
 <div class="prg" id="prg"></div>
-<header class="hd" id="hd">
-  <a class="hd__logo" href="index.html" aria-label="Halul Boats — home"><img class="lg-l" src="../img/logo-light.png" alt="Halul Boats"><img class="lg-d" src="../img/logo-dark.png" alt="Halul Boats"></a>
+<header class="mast" id="mast">
+  <a class="mast__logo" href="index.html" aria-label="Halul Boats — home"><img class="lg-l" src="../img/logo-light.png" alt="Halul Boats"><img class="lg-d" src="../img/logo-dark.png" alt="Halul Boats"></a>
   <ul class="nav">
     <li><a href="fleet.html" class="">The Fleet<i class="cv"></i></a>
       <div class="dd">
@@ -39,8 +39,8 @@
     <li><a href="about.html" class="">About</a></li>
     <li><a href="gallery.html" class="">Gallery</a></li>
   </ul>
-  <div class="hd__act">
-    <a class="hd__tel" href="tel:+97470705351">+974 7070 5351</a>
+  <div class="mast__act">
+    <a class="mast__tel" href="tel:+97470705351">+974 7070 5351</a>
     <button class="thm" id="thm" type="button" aria-label="Switch theme">
       <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" stroke-linecap="round"/></svg>
@@ -69,24 +69,27 @@
 
 <main class="page">
 
-<section class="hero">
+<section class="hero hero--b">
   <video class="hero__v" autoplay muted loop playsinline poster="../media/hero-poster.jpg"><source src="../media/hero.mp4" type="video/mp4"></video>
-  <div class="hero__scrim"></div>
+  <div class="hero__s"></div>
   <div class="wrap hero__in">
-    <p class="eyebrow"><i class="eyebrow__rule"></i>Doha, Qatar &middot; Since 2004</p>
-    <h1 class="hero__h">Built for<br><em>the rough seas</em></h1>
+    <p class="eyebrow kick"><i class="eyebrow__rule"></i>Doha, Qatar &middot; Since 2004</p>
+    <h1 class="hero__ttl"><span class="ln"><span>Built for</span></span><span class="ln"><span><em>the rough seas</em></span></span></h1>
     <p class="hero__p">Five hundred hulls, drawn for forty-degree air and forty-parts-per-thousand water, and built by the people who answer for them. Not imported. Not adapted. Built here.</p>
-    <div class="hero__act">
+    <div class="hero__cta">
       <a class="btn btn--brass" href="build.html"><span>Build your Halul</span> <i class="arw"></i></a>
       <a class="btn btn--ghost" href="fleet.html"><span>See the fleet</span> <i class="arw"></i></a>
     </div>
-    <div class="hero__stats">
-      <div><b><span data-count="22">0</span></b><small>Years building</small></div>
-      <div><b><span data-count="500" data-suffix="+">0</span></b><small>Hulls delivered</small></div>
-      <div><b><span data-count="60">0</span></b><small>Government builds</small></div>
-      <div><b><span data-count="100" data-suffix="%">0</span></b><small>Qatari owned</small></div>
-    </div>
   </div>
+</section>
+
+<section class="stats">
+  <div class="wrap"><div class="stats__g">
+    <div><b><span data-count="22">0</span></b><small>Years building</small></div>
+    <div><b><span data-count="500" data-suffix="+">0</span></b><small>Hulls delivered</small></div>
+    <div><b><span data-count="60">0</span></b><small>Government builds</small></div>
+    <div><b><span data-count="100" data-suffix="%">0</span></b><small>Qatari owned</small></div>
+  </div></div>
 </section>
 
 <section class="sec">
