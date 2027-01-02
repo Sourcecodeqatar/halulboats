@@ -1,297 +1,13 @@
-/* ============================================================
-   HALUL BOATS — LAYOUT B  "THE YARD"
-   No dependencies. The centrepiece is a parametric boat that
-   is redrawn from the configuration on every change — length,
-   hull colour, topside, engine count and fitted options all
-   change the drawing, in profile and in deck plan.
-   ============================================================ */
+/* Halul Boats — Build Your Halul configurator (standalone)
+   Loaded on build.html only. Reads ?len=NN to preset a hull. */
 (function () {
 'use strict';
-
-var D = document, root = D.documentElement;
+var D = document;
 var $  = function (q, c) { return (c || D).querySelector(q); };
 var $$ = function (q, c) { return Array.prototype.slice.call((c || D).querySelectorAll(q)); };
-var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var NS = 'http://www.w3.org/2000/svg';
-root.className += ' js';
-
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) {
   return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); };
-
-/* ---------------------------------------------------------- theme */
-var THEME = (function () {
-  var KEY = 'halul-theme', btn = $('#thm'), mq = matchMedia('(prefers-color-scheme: dark)');
-  function active(){ return root.getAttribute('data-theme') || 'dark'; }
-  try { var v = localStorage.getItem(KEY); if (v === 'light' || v === 'dark') root.setAttribute('data-theme', v); } catch(e){}
-  if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', mq.matches ? 'dark' : 'dark');
-  if (btn) btn.addEventListener('click', function(){
-    var n = active() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', n);
-    try { localStorage.setItem(KEY, n); } catch(e){}
-  });
-  return { get: active };
-})();
-
-/* ---------------------------------------------------------- content */
-var MODELS = [
-  { id:'33', name:'Halul 33', img:'img/m33.jpg', len:'33 ft', k:'The shallow-draft specialist',
-    d:'Twelve aboard on 2.3 ft of draft — the banks north toward Al Khor and the flats off Al Wakrah, water a deep-draft import cannot reach.' },
-  { id:'36', name:'Halul 36', img:'img/m36.jpg', len:'36 ft', k:'The all-rounder',
-    d:'Half a metre more freeboard than the 33 and a proper hardtop over the helm, which matters more in July than any spec sheet suggests.' },
-  { id:'38', name:'Halul 38', img:'img/m38.jpg', len:'38 ft', k:'Range and a soft ride',
-    d:'A finer, faster hull with 1,100 litres aboard — built for owners whose priority is range and a soft ride rather than deck area.' },
-  { id:'40', name:'Halul 40', img:'img/m40.jpg', len:'40 ft', k:'The long-range all-rounder',
-    d:'The largest series hull and the natural choice for one boat that does everything. This is the boat people keep out after dark.' },
-  { id:'44', name:'Halul 44', img:'img/m44.jpg', len:'44 ft', k:'The range topper',
-    d:'Four engines on the transom, a glass bridge at the helm and a full-width lounge forward. The clearest statement of what the yard can do.' },
-  { id:'52', name:'Halul 52', img:'img/m52.jpg', len:'52 ft', k:'The flagship',
-    d:'Above forty feet we do not sell a model — we accept a commission, and the hull is set to your brief rather than inherited from a mould.' }
-];
-
-var BEATS = [
-  ['01','Gelcoat and skin coat','NPG isophthalic gelcoat at 600–750 microns, then two plies of vinylester as the osmosis barrier at the waterline. The first millimetre is the one that decides how she looks in year eight.'],
-  ['02','Glass, laid by hand','Chopped strand mat to suppress print-through, then ±45° and 0-90° stitched biaxial and triaxial E-glass, hand-laid and consolidated by roller against a polished female tool.'],
-  ['03','Core, where it belongs','Closed-cell PVC foam in topsides, deck and sole — stiffness without weight. Below the waterline there is no core at all. An impact must never admit water into a sandwich.'],
-  ['04','Structure and cure','Skin re-laminated and tabbed to stringers and bulkheads, catalyst ratio set to ambient, post-cured before fit-out. Roughly 30.6 mm of topside laminate, seven plies, nothing subcontracted.']
-];
-
-var COND = [
-  ['droplet','Salinity','≈ 40 ppt','Roughly 15% saltier than open ocean. Every fastening is AISI 316L or better, dissimilar metals are isolated, anodes sized to a twelve-month cycle.'],
-  ['thermo','Sea temperature','up to 35 °C','Raw-water cooling loses margin in summer. Heat exchangers and condensers are specified one bracket up so she holds output in August.'],
-  ['sun','Air temperature','45 °C +','Gelcoat, adhesives and upholstery selected for UV and thermal cycling. Dark hulls are advised against, or compensated for in the laminate.'],
-  ['waves','Sea state','short, steep chop','Shamal waves are close-period, not long swell. Wide beam, deadrise forward and reversed chines turn slam into lift.'],
-  ['depth','Bathymetry','shoals & coral','Qatari cruising grounds are shallow. A 2.3–3.0 ft draft opens banks that deeper imported hulls cannot reach.'],
-  ['wind','Airborne dust','frequent','Intakes, filtration and electronics enclosures specified for particulate ingress, with service intervals set accordingly.'],
-  ['ruler','Tidal range','≈ 1.5–2.0 m','Small by ocean standards, but enough that boarding height, fenders and haul-out windows are planned rather than assumed.'],
-  ['shield','Marine growth','year-round','Warm water never stops fouling. Antifouling specified for a twelve-month Gulf cycle, and running gear coated separately.']
-];
-
-var PROC = [
-  ['Conversation','How you intend to use her, where you keep her, who is usually aboard. No drawings yet.'],
-  ['Brief and budget','Honest numbers against honest scope. If the brief and the budget disagree, we say so now rather than at handover.'],
-  ['Design freeze','Hull form, deadrise, tankage and structure set. Above 40 ft this is drawn from first principles.'],
-  ['Tooling and lay-up','Laid against a polished female tool, ply by ply, consolidated by roller. You are welcome to watch.'],
-  ['Structure','Stringers, bulkheads and tabbing. The part nobody ever sees and everything depends on.'],
-  ['Fit-out','Console, seating, electrics, plumbing, climate, electronics. The long part.'],
-  ['Rigging and commissioning','Engines hung, rigged and run. Systems proved dockside before she ever leaves.'],
-  ['Sea trial and handover','Out on the water with you aboard. Snags listed, fixed, re-trialled, then the keys.']
-];
-
-var SVCS = [
-  ['clock','Scheduled service','Annual haul-out, antifouling, anodes, engine service, systems check and a written report.'],
-  ['bolt','Rapid repair','Same-day assessment on urgent faults; next-day start where parts allow.'],
-  ['layers','Hull & gelcoat','Impact and structural repair, osmosis treatment, gelcoat restoration, fairing and full repaint.'],
-  ['prop','Engines & repower','Diagnostics, servicing, outboard and inboard work, full repower with rigging and re-trial.'],
-  ['sun','Systems','Electrical, air conditioning, plumbing, steering and electronics — the faults that actually ruin a day.'],
-  ['snow','Seasonal care','Pre-season commissioning, summer lay-up, storage, wash and protection programmes.'],
-  ['anchor','Haul-out & berthing','Lift, pressure wash and hardstand at our own yard, cradle storage, launch and berth coordination.'],
-  ['shield','Survey & valuation','Pre-purchase and insurance condition surveys on any builder\u2019s hull, with a written report you can act on.']
-];
-
-var TL = [
-  ['2004','The yard opens in Doha. First hulls laid for local owners.'],
-  ['2009','First government order — patrol craft to specification.'],
-  ['2014','Range extended past 40 ft; bespoke commissions begin.'],
-  ['2019','Service and refit established as a business in its own right.'],
-  ['2023','Flagship 52 launched — enclosed helm, beach-club transom.'],
-  ['2026','Five hundredth hull delivered. Sixty government builds.']
-];
-
-var GAL = ['img/g3.jpg','img/g5.jpg','img/g1.jpg','img/g9.jpg','img/g4.jpg','img/g10.jpg','img/g7.jpg','img/g6.jpg','img/g8.jpg','img/g2.jpg'];
-
-var ICON = {
-  droplet:'<path d="M12 3s6 6.4 6 10.2A6 6 0 0 1 6 13.2C6 9.4 12 3 12 3z"/>',
-  thermo:'<path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/>',
-  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2 12h2M20 12h2M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/>',
-  waves:'<path d="M2 7c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 13c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 19c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/>',
-  depth:'<path d="M3 17l5-6 4 4 4-7 5 9"/><path d="M3 21h18"/>',
-  wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 18h9"/>',
-  ruler:'<path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="M7 14l2 2M10 11l2 2M13 8l2 2"/>',
-  shield:'<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/><path d="M9.2 12l2 2 3.6-3.8"/>',
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/>',
-  bolt:'<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/>',
-  layers:'<path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="M3 12.5 12 17l9-4.5M3 17 12 21.5 21 17"/>',
-  prop:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 3-7s2 4-1 6M14 12c4 0 7 1 7 3s-4 2-6-1M12 14c0 4-1 7-3 7s-2-4 1-6M10 12c-4 0-7-1-7-3s4-2 6 1"/>',
-  snow:'<path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/>',
-  anchor:'<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V22M5 12H3a9 9 0 0 0 18 0h-2M8 11h8"/>'
-};
-
-/* ---------------------------------------------------------- loader */
-(function () {
-  var el = $('#ld'); if (!el) return;
-  var bar = $('#ldBar'), pct = $('#ldPct'), msg = $('#ldMsg');
-  var STEPS = [[0,'Opening the shed'],[28,'Laying up the hull'],[55,'Hanging the engines'],[82,'Casting off']];
-  var p = 0, cur = -1, t0 = Date.now(), MIN = RM ? 0 : 1500, done = false;
-  function paint(){
-    var v = Math.round(p);
-    bar.style.width = v + '%'; pct.textContent = (v < 10 ? '0' : '') + v;
-    var s = 0; for (var i = 0; i < STEPS.length; i++) if (p >= STEPS[i][0]) s = i;
-    if (s !== cur) { cur = s; msg.textContent = STEPS[s][1]; }
-  }
-  var tick = setInterval(function(){ p = Math.min(96, p + Math.random() * 5 + 1.8); paint(); }, 110);
-  function finish(){
-    if (done) return;
-    var wait = MIN - (Date.now() - t0);
-    if (wait > 0) { setTimeout(finish, wait); return; }
-    done = true; clearInterval(tick); p = 100; paint();
-    setTimeout(function(){ el.classList.add('done'); arm(); setTimeout(function(){ el.style.display='none'; }, 1100); }, RM ? 60 : 420);
-  }
-  if (D.readyState === 'complete') setTimeout(finish, 400); else addEventListener('load', function(){ setTimeout(finish, 300); });
-  setTimeout(finish, 4500);
-  paint();
-})();
-
-/* ---------------------------------------------------------- reveals */
-var io = null;
-function arm(){
-  if (RM) { $$('.rv').forEach(function(e){ e.classList.add('in'); }); return; }
-  if (!io) io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin:'0px 0px -8% 0px', threshold:.05 });
-  $$('.rv:not(.in)').forEach(function(e){
-    if (e.getBoundingClientRect().top < innerHeight * .95) e.classList.add('in'); else io.observe(e);
-  });
-}
-
-/* ---------------------------------------------------------- counters */
-(function(){
-  var done = false;
-  function run(){
-    if (done) return; done = true;
-    $$('[data-count]').forEach(function(el){
-      var to = +el.getAttribute('data-count'), sfx = el.getAttribute('data-suffix') || '', t0 = null;
-      if (RM) { el.textContent = to + sfx; return; }
-      requestAnimationFrame(function step(ts){
-        if (!t0) t0 = ts;
-        var k = Math.min(1, (ts - t0) / 1600), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(to * e) + sfx;
-        if (k < 1) requestAnimationFrame(step);
-      });
-    });
-  }
-  setTimeout(run, 1900);
-})();
-
-/* ---------------------------------------------------------- rail + nav */
-(function(){
-  var rail = $('#rail'), prog = $('#railProg'), top = $('#top');
-  var links = $$('#rail a[data-ch]');
-  var secs = links.map(function(a){ return $(a.getAttribute('href')); });
-  function onScroll(){
-    var y = scrollY, h = D.body.scrollHeight - innerHeight;
-    if (prog) prog.style.height = (h > 0 ? (y / h) * 100 : 0) + '%';
-    if (top) top.classList.toggle('up', y > innerHeight * .6);
-    var cur = 0;
-    for (var i = 0; i < secs.length; i++) {
-      if (secs[i] && secs[i].getBoundingClientRect().top <= innerHeight * .38) cur = i;
-    }
-    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
-  }
-  addEventListener('scroll', onScroll, { passive:true });
-  addEventListener('resize', onScroll);
-  onScroll();
-
-  var brg = $('#brg'), mnav = $('#mnav');
-  if (brg) brg.addEventListener('click', function(){
-    var o = mnav.classList.toggle('open');
-    brg.setAttribute('aria-expanded', o ? 'true' : 'false');
-    D.body.style.overflow = o ? 'hidden' : '';
-  });
-  $$('#mnav a').forEach(function(a){ a.addEventListener('click', function(){
-    mnav.classList.remove('open'); brg.setAttribute('aria-expanded','false'); D.body.style.overflow = '';
-  }); });
-})();
-
-/* ---------------------------------------------------------- 01 fleet rail */
-(function(){
-  var rail = $('#flRail'); if (!rail) return;
-  rail.innerHTML = MODELS.map(function(m){
-    return '<button class="fl" data-m="'+m.id+'">' +
-      '<span class="fl__img"><img src="'+m.img+'" alt="'+esc(m.name)+'" loading="lazy">' +
-        '<span class="fl__len mono">'+esc(m.len)+'</span>' +
-        '<span class="fl__b"><span class="fl__k">'+esc(m.k)+'</span>' +
-        '<span class="fl__n">'+esc(m.name)+'</span>' +
-        '<span class="fl__d">'+esc(m.d)+'</span>' +
-        '<span class="fl__go">Configure this hull <i class="arw"></i></span></span>' +
-      '</span></button>';
-  }).join('');
-
-  var idx = $('#flIdx'), bar = $('#flBar'), prev = $('#flPrev'), next = $('#flNext');
-  function step(){ var c = rail.querySelector('.fl'); return c ? c.offsetWidth + 20 : 420; }
-  function sync(){
-    var max = rail.scrollWidth - rail.clientWidth;
-    var n = max > 0 ? Math.round(rail.scrollLeft / step()) : 0;
-    n = Math.max(0, Math.min(MODELS.length - 1, n));
-    idx.textContent = ('0'+(n+1)).slice(-2) + ' / 0' + MODELS.length;
-    bar.style.width = (max > 0 ? Math.max(10, (rail.scrollLeft / max) * 100) : 18) + '%';
-    prev.disabled = rail.scrollLeft < 8;
-    next.disabled = rail.scrollLeft > max - 8;
-  }
-  rail.addEventListener('scroll', sync, { passive:true });
-  prev.addEventListener('click', function(){ rail.scrollBy({ left:-step(), behavior:'smooth' }); });
-  next.addEventListener('click', function(){ rail.scrollBy({ left: step(), behavior:'smooth' }); });
-  addEventListener('resize', sync);
-  sync();
-
-  rail.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('.fl'); if (!b) return;
-    CFG.length = b.getAttribute('data-m');
-    goStep(1);
-    $('#build').scrollIntoView({ behavior:'smooth' });
-  });
-})();
-
-/* ---------------------------------------------------------- static renders */
-(function(){
-  var b = $('#beats');
-  if (b) b.innerHTML = BEATS.map(function(r){
-    return '<div class="beat"><p class="beat__n mono">'+r[0]+'</p><h3>'+esc(r[1])+'</h3><p>'+esc(r[2])+'</p></div>';
-  }).join('');
-
-  var c = $('#cond');
-  if (c) c.innerHTML = COND.map(function(r){
-    return '<div><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[r[0]]+'</svg>' +
-      '<h4>'+esc(r[1])+'</h4><b>'+esc(r[2])+'</b><p>'+esc(r[3])+'</p></div>';
-  }).join('');
-
-  var p = $('#proc');
-  if (p) p.innerHTML = PROC.map(function(r, i){
-    return '<li><span class="proc__n">'+('0'+(i+1)).slice(-2)+'</span><div><h4>'+esc(r[0])+'</h4><p>'+esc(r[1])+'</p></div></li>';
-  }).join('');
-
-  var s = $('#svc');
-  if (s) s.innerHTML = SVCS.map(function(r){
-    return '<div><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[r[0]]+'</svg>' +
-      '<h4>'+esc(r[1])+'</h4><p>'+esc(r[2])+'</p></div>';
-  }).join('');
-
-  var t = $('#tl');
-  if (t) t.innerHTML = TL.map(function(r){
-    return '<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>';
-  }).join('');
-
-  var g = $('#gstrip');
-  if (g) g.innerHTML = GAL.map(function(src, i){
-    return '<button data-g="'+i+'" aria-label="Open image '+(i+1)+'"><img src="'+src+'" alt="" loading="lazy"></button>';
-  }).join('');
-})();
-
-/* ---------------------------------------------------------- lightbox */
-(function(){
-  var lb = $('#lb'), img = $('#lbi');
-  D.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('[data-g]');
-    if (b) { img.src = GAL[+b.getAttribute('data-g')]; lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); D.body.style.overflow='hidden'; }
-    if (e.target === lb || (e.target.closest && e.target.closest('#lbx'))) close();
-  });
-  function close(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); D.body.style.overflow=''; }
-  addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-})();
-
-/* ============================================================
-   02  BUILD YOUR HALUL
-   ============================================================ */
-
 var COLOURS = {
   pearl:    ['#EDEAE4','Pearl white','The default, and the right answer in this climate.'],
   ice:      ['#D5DCE1','Ice grey','Hides salt haze between washes better than white.'],
@@ -418,15 +134,17 @@ function shade(hex, amt){
   return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
 }
 var VIEW = 'profile';
+var PREVIEW = null;            /* hover preview overlay */
 
 function drawBoat(){
   var svg = $('#boat'); if (!svg) return;
+  var C = PREVIEW || CFG;
   while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-  var L    = +CFG.length;
-  var hull = COLOURS[CFG.colour][0];
+  var L    = +C.length;
+  var hull = COLOURS[C.colour][0];
   var dark = shade(hull, -52), deep = shade(hull, -92);
-  var nEng = CFG.power === 'quad' ? 4 : CFG.power === 'triple' ? 3 : 2;
+  var nEng = C.power === 'quad' ? 4 : C.power === 'triple' ? 3 : 2;
   var cx = 520, W = 1040, H = 450, wl = 316;
   var hl = 268 + (L - 33) / 19 * 104;
   var x0 = cx - hl, x1 = cx + hl;
@@ -453,7 +171,7 @@ function drawBoat(){
   if (VIEW === 'profile') {
     var sA = 246, sF = 190, tB = 314, stemX = x1 - 26;
 
-    if (CFG.comfort.indexOf('lights') > -1)
+    if (C.comfort.indexOf('lights') > -1)
       el('ellipse', { cx:cx, cy:wl + 30, rx:hl * .98, ry:52, fill:'url(#bGlow)' }, svg);
 
     /* outboards — drawn behind the hull, front engine last */
@@ -501,7 +219,7 @@ function drawBoat(){
     var t = .46, cnX = x0 + hl * 2 * t;
     var deckY = sA + (sF - sA) * (t * t * .62 + t * .38) + 14;
 
-    if (CFG.top === 'pilot') {
+    if (C.top === 'pilot') {
       var py = deckY - 86;
       el('path', { d:'M' + (cnX - 78) + ',' + deckY + ' V' + (py + 8) + ' q0,-8 8,-8 h84 l30,34 v' + (deckY - py - 34) + ' z',
                    fill:'#162128', stroke:'#32424C', 'stroke-width':1.4, 'stroke-linejoin':'round' }, g);
@@ -516,8 +234,8 @@ function drawBoat(){
                    fill:'#162128', stroke:'#32424C', 'stroke-width':1.4, 'stroke-linejoin':'round' }, g);
       el('path', { d:'M' + (cnX + 8) + ',' + (deckY - 45) + ' h7 l11,27 h-8 z', fill:'#8FB6C9', opacity:.45 }, g);
       el('path', { d:'M' + (cnX - 38) + ',' + (deckY - 16) + ' h30', stroke:'#3E505B', 'stroke-width':2.4, 'stroke-linecap':'round' }, g);
-      if (CFG.top !== 'open') {
-        var th = CFG.top === 'hardtop' ? 11 : 6, ty = deckY - 96;
+      if (C.top !== 'open') {
+        var th = C.top === 'hardtop' ? 11 : 6, ty = deckY - 96;
         el('path', { d:'M' + (cnX - 56) + ',' + (deckY - 50) + ' V' + (ty + th) +
                        'M' + (cnX + 54) + ',' + (deckY - 44) + ' V' + (ty + th),
                      stroke:'#32424C', 'stroke-width':4, 'stroke-linecap':'round', fill:'none' }, g);
@@ -527,18 +245,54 @@ function drawBoat(){
     }
 
     function mast(p, mx, my){
-      if (CFG.helm.indexOf('radar') > -1)
+      if (C.helm.indexOf('radar') > -1)
         el('ellipse', { cx:mx + 4, cy:my - 11, rx:20, ry:9, fill:'#1E2B33', stroke:'#3E505B', 'stroke-width':1.3 }, p);
-      if (CFG.helm.indexOf('thermal') > -1)
+      if (C.helm.indexOf('thermal') > -1)
         el('circle', { cx:mx - 40, cy:my - 9, r:6.5, fill:'#1E2B33', stroke:'#3E505B', 'stroke-width':1.3 }, p);
-      if (CFG.helm.indexOf('star') > -1)
+      if (C.helm.indexOf('star') > -1)
         el('rect', { x:mx + 32, y:my - 16, width:22, height:12, rx:3, fill:'#1E2B33', stroke:'#3E505B', 'stroke-width':1.3 }, p);
+      if (C.helm.indexOf('auto') > -1)
+        el('path', { d:'M' + (mx + 8) + ',' + (my - 2) + ' v-7 h12 v7 z', fill:'#C9A86A', opacity:.75 }, p);
       el('path', { d:'M' + (mx - 18) + ',' + (my - 13) + ' v-26 M' + (mx + 26) + ',' + (my - 10) + ' v-17',
                    stroke:'#4B5E69', 'stroke-width':2.2, 'stroke-linecap':'round' }, p);
     }
 
+
+    /* --- helm & comfort, profile --- */
+    var hx = cnX, hy = deckY;
+    if (C.helm.indexOf('twin') > -1) {
+      el('rect', { x:hx - 36, y:hy - 42, width:20, height:14, rx:2, fill:'#7FD4F2', opacity:.72 }, g);
+      el('rect', { x:hx - 13, y:hy - 42, width:20, height:14, rx:2, fill:'#7FD4F2', opacity:.52 }, g);
+    }
+    if (C.helm.indexOf('joy') > -1)
+      el('path', { d:'M' + (hx + 14) + ',' + (hy - 26) + ' v-9', stroke:'#C9A86A', 'stroke-width':3,
+                   'stroke-linecap':'round' }, g);
+    if (C.comfort.indexOf('ac') > -1) {
+      var ag = el('g', { stroke:'#6FA8BE', 'stroke-width':1.6, 'stroke-linecap':'round' }, g);
+      for (var av = 0; av < 4; av++)
+        el('path', { d:'M' + (x0 + 52 + av * 9) + ',' + (sA + 20) + ' v12' }, ag);
+      el('rect', { x:x0 + 44, y:sA + 14, width:44, height:24, rx:3, fill:'none',
+                   stroke:shade(hull, -62), 'stroke-width':1.3 }, g);
+    }
+    if (C.comfort.indexOf('audio') > -1) {
+      var spY = (C.top === 'open') ? hy - 52 : hy - 86;
+      el('circle', { cx:cnX - 66, cy:spY, r:5, fill:'none', stroke:'#8FB6C9', 'stroke-width':1.5 }, g);
+      el('circle', { cx:cnX + 62, cy:spY, r:5, fill:'none', stroke:'#8FB6C9', 'stroke-width':1.5 }, g);
+    }
+    if (C.comfort.indexOf('fridge') > -1)
+      el('rect', { x:cnX - 40, y:hy - 22, width:26, height:20, rx:2, fill:'#1E2B33',
+                   stroke:'#3E505B', 'stroke-width':1.2 }, g);
+    if (C.comfort.indexOf('gyro') > -1) {
+      el('circle', { cx:cx - hl * .06, cy:wl - 26, r:17, fill:'none', stroke:'#C9A86A',
+                     'stroke-width':1.6, 'stroke-dasharray':'4 4' }, g);
+      el('circle', { cx:cx - hl * .06, cy:wl - 26, r:6, fill:'#C9A86A', opacity:.5 }, g);
+    }
+    if (C.comfort.indexOf('shower') > -1)
+      el('path', { d:'M' + (x0 + 20) + ',' + (sA + 8) + ' v-13 q0,-5 5,-5 h7',
+                   fill:'none', stroke:'#8FB6C9', 'stroke-width':2, 'stroke-linecap':'round' }, g);
+
     /* rod holders along the covering board */
-    if (CFG.deck.indexOf('rods') > -1) {
+    if (C.deck.indexOf('rods') > -1) {
       var rg = el('g', { stroke:'#5E717C', 'stroke-width':2.6, 'stroke-linecap':'round' }, g);
       for (var r = 0; r < 6; r++) {
         var rt = .08 + r * .052, rx = x0 + hl * 2 * rt;
@@ -548,14 +302,14 @@ function drawBoat(){
     }
 
     /* forward seating */
-    if (CFG.deck.indexOf('bowsun') > -1 || CFG.deck.indexOf('lounge') > -1) {
+    if (C.deck.indexOf('bowsun') > -1 || C.deck.indexOf('lounge') > -1) {
       var bt = .74, bx = x0 + hl * 2 * bt;
       var by = sA + (sF - sA) * (bt * bt * .62 + bt * .38) + 16;
       el('path', { d:'M' + bx + ',' + by + ' q' + (hl * .2) + ',-7 ' + (hl * .38) + ',-16 l3,12 q-' + (hl * .18) + ',9 -' + (hl * .36) + ',15 z',
                    fill:'#E8E0D2', opacity:.62 }, g);
     }
     /* boarding door */
-    if (CFG.deck.indexOf('divedoor') > -1)
+    if (C.deck.indexOf('divedoor') > -1)
       el('rect', { x:cx - hl * .42, y:sA + 12, width:34, height:30, rx:3, fill:'none',
                    stroke:deep, 'stroke-width':2, 'stroke-dasharray':'5 4' }, g);
 
@@ -578,13 +332,26 @@ function drawBoat(){
     el('path', { d:'M0,' + (wl + 76) + ' Q' + (W * .34) + ',' + (wl + 66) + ' ' + (W * .62) + ',' + (wl + 78) + ' T' + W + ',' + (wl + 70),
                  fill:'none', stroke:'rgba(255,255,255,.045)', 'stroke-width':1.2 }, svg);
 
+
+    /* step callout */
+    var CAL = {
+      2: [cx + hl * .1, (sA + sF) / 2 + 26, -120, -86, 'GELCOAT \u00B7 ' + COLOURS[C.colour][1].toUpperCase()],
+      3: [cnX + 10, (C.top === 'open' ? deckY - 48 : deckY - 96), 120, -54,
+          ({ open:'OPEN CONSOLE', ttop:'T-TOP', hardtop:'HARDTOP', pilot:'ENCLOSED PILOTHOUSE' })[C.top]],
+      4: [x0 - 32, 268, -86, 62, nEng + ' \u00D7 OUTBOARD'],
+      5: [x0 + hl * .55, sA + 12, 96, -96, 'DECK & COCKPIT \u00B7 ' + C.deck.length + ' FITTED'],
+      6: [cnX - 20, deckY - 34, -130, -66, 'HELM \u00B7 ' + C.helm.length + ' FITTED'],
+      7: [cx - hl * .35, sA + 30, -112, 70, 'COMFORT \u00B7 ' + C.comfort.length + ' FITTED']
+    };
+    if (CAL[step]) callout(svg, CAL[step][0], CAL[step][1], CAL[step][2], CAL[step][3], CAL[step][4]);
+
     dim(svg, x0, x1, 394, 'HALUL ' + L + '  \u00B7  ' + nEng + ' \u00D7 OUTBOARD  \u00B7  PROFILE');
 
   } else {
     /* ---------------- deck plan ---------------- */
     var cy = 236, bw = 58 + (L - 33) / 19 * 16, len2 = hl * 2;
 
-    if (CFG.comfort.indexOf('lights') > -1)
+    if (C.comfort.indexOf('lights') > -1)
       el('ellipse', { cx:cx, cy:cy, rx:hl * 1.04, ry:bw * 2, fill:'url(#bGlow)' }, svg);
 
     var gp = el('g', {}, svg);
@@ -603,8 +370,8 @@ function drawBoat(){
       ' C' + (x0 + len2 * .56) + ',' + (cy - bw * .86) + ' ' + (x0 + len2 * .84) + ',' + (cy - bw * .48) + ' ' + (x1 - 24) + ',' + cy +
       ' C' + (x0 + len2 * .84) + ',' + (cy + bw * .48) + ' ' + (x0 + len2 * .56) + ',' + (cy + bw * .86) + ' ' + (x0 + len2 * .2) + ',' + (cy + bw - 11) +
       ' L' + (x0 + 10) + ',' + (cy + bw - 11) + ' Z';
-    el('path', { d:inn, fill:CFG.deck.indexOf('teak') > -1 ? '#A8834F' : shade(hull, -14), opacity:.97 }, gp);
-    if (CFG.deck.indexOf('teak') > -1) {
+    el('path', { d:inn, fill:C.deck.indexOf('teak') > -1 ? '#A8834F' : shade(hull, -14), opacity:.97 }, gp);
+    if (C.deck.indexOf('teak') > -1) {
       var tg = el('g', { stroke:'#7E6038', 'stroke-width':1, opacity:.6 }, gp);
       for (var tl2 = 1; tl2 < 9; tl2++)
         el('path', { d:'M' + (x0 + 14) + ',' + (cy - bw + 10 + tl2 * ((bw * 2 - 20) / 9)) + ' H' + (x0 + len2 * .62) }, tg);
@@ -620,22 +387,22 @@ function drawBoat(){
     }
 
     /* console / pilothouse footprint */
-    var cw = CFG.top === 'pilot' ? 150 : 86;
+    var cw = C.top === 'pilot' ? 150 : 86;
     el('rect', { x:cx - hl * .12, y:cy - 32, width:cw, height:64, rx:9,
                  fill:'#162128', stroke:'#32424C', 'stroke-width':1.5 }, gp);
     el('rect', { x:cx - hl * .12 + 13, y:cy - 17, width:24, height:34, rx:4, fill:'#8FB6C9', opacity:.32 }, gp);
     el('path', { d:'M' + (cx - hl * .12 + cw - 20) + ',' + (cy - 20) + ' v40', stroke:'#3E505B', 'stroke-width':2.4, 'stroke-linecap':'round' }, gp);
-    if (CFG.top !== 'open' && CFG.top !== 'pilot')
+    if (C.top !== 'open' && C.top !== 'pilot')
       el('rect', { x:cx - hl * .16, y:cy - bw * .78, width:132, height:bw * 1.56, rx:5, fill:'none',
                    stroke:'#3E505B', 'stroke-width':1.4, 'stroke-dasharray':'7 5' }, gp);
 
     /* forward seating */
-    if (CFG.deck.indexOf('lounge') > -1)
+    if (C.deck.indexOf('lounge') > -1)
       el('path', { d:'M' + (x0 + len2 * .66) + ',' + (cy - bw * .6) +
                      ' C' + (x0 + len2 * .88) + ',' + (cy - bw * .5) + ' ' + (x1 - 42) + ',' + (cy - bw * .2) + ' ' + (x1 - 34) + ',' + cy +
                      ' C' + (x1 - 42) + ',' + (cy + bw * .2) + ' ' + (x0 + len2 * .88) + ',' + (cy + bw * .5) + ' ' + (x0 + len2 * .66) + ',' + (cy + bw * .6) + ' Z',
                    fill:'#E8E0D2', opacity:.4, stroke:'#C9A86A', 'stroke-width':1.2, 'stroke-opacity':.5 }, gp);
-    else if (CFG.deck.indexOf('bowsun') > -1)
+    else if (C.deck.indexOf('bowsun') > -1)
       el('g', {}, gp).appendChild((function(){
         var q = D.createElementNS(NS,'g');
         el('rect', { x:x0 + len2 * .72, y:cy - bw * .4, width:len2 * .15, height:bw * .8, rx:bw * .38,
@@ -644,10 +411,46 @@ function drawBoat(){
                      stroke:'#C9A86A', 'stroke-width':1, 'stroke-opacity':.4 }, q);
         return q; })());
 
-    if (CFG.deck.indexOf('livewell') > -1)
+
+    /* --- helm & comfort, plan --- */
+    var px = cx - hl * .12, pw = cw;
+    if (C.helm.indexOf('twin') > -1) {
+      el('rect', { x:px + 42, y:cy - 18, width:17, height:16, rx:2, fill:'#7FD4F2', opacity:.6 }, gp);
+      el('rect', { x:px + 42, y:cy + 2, width:17, height:16, rx:2, fill:'#7FD4F2', opacity:.42 }, gp);
+    }
+    if (C.helm.indexOf('auto') > -1)
+      el('rect', { x:px + pw - 34, y:cy - 26, width:14, height:10, rx:2, fill:'#C9A86A', opacity:.75 }, gp);
+    if (C.helm.indexOf('joy') > -1)
+      el('circle', { cx:px + pw - 14, cy:cy + 14, r:5, fill:'#C9A86A', opacity:.8 }, gp);
+    if (C.comfort.indexOf('ac') > -1) {
+      el('rect', { x:x0 + 68, y:cy - bw * .78, width:38, height:20, rx:3, fill:'#11303F',
+                   stroke:'#2D5260', 'stroke-width':1.3 }, gp);
+      var pg2 = el('g', { stroke:'#6FA8BE', 'stroke-width':1.4, 'stroke-linecap':'round' }, gp);
+      for (var pv = 0; pv < 3; pv++)
+        el('path', { d:'M' + (x0 + 76 + pv * 11) + ',' + (cy - bw * .78 + 5) + ' v10' }, pg2);
+    }
+    if (C.comfort.indexOf('audio') > -1) {
+      var sg = el('g', { fill:'none', stroke:'#8FB6C9', 'stroke-width':1.4 }, gp);
+      [[x0 + len2 * .3, cy - bw * .72], [x0 + len2 * .3, cy + bw * .72],
+       [x0 + len2 * .52, cy - bw * .72], [x0 + len2 * .52, cy + bw * .72]].forEach(function (q) {
+        el('circle', { cx:q[0], cy:q[1], r:5 }, sg);
+      });
+    }
+    if (C.comfort.indexOf('fridge') > -1)
+      el('rect', { x:x0 + 68, y:cy + bw * .4, width:34, height:28, rx:3, fill:'#1E2B33',
+                   stroke:'#3E505B', 'stroke-width':1.3 }, gp);
+    if (C.comfort.indexOf('gyro') > -1) {
+      el('circle', { cx:cx - hl * .3, cy:cy, r:20, fill:'none', stroke:'#C9A86A',
+                     'stroke-width':1.6, 'stroke-dasharray':'4 4' }, gp);
+      el('circle', { cx:cx - hl * .3, cy:cy, r:7, fill:'#C9A86A', opacity:.5 }, gp);
+    }
+    if (C.comfort.indexOf('shower') > -1)
+      el('circle', { cx:x0 + 16, cy:cy + bw * .6, r:6, fill:'none', stroke:'#8FB6C9', 'stroke-width':1.8 }, gp);
+
+    if (C.deck.indexOf('livewell') > -1)
       el('rect', { x:x0 + 26, y:cy - 20, width:34, height:40, rx:4, fill:'#11343F', stroke:'#2D5260', 'stroke-width':1.3 }, gp);
 
-    if (CFG.deck.indexOf('rods') > -1) {
+    if (C.deck.indexOf('rods') > -1) {
       var rg2 = el('g', { fill:'#5E717C' }, gp);
       for (var q = 0; q < 7; q++) {
         var qx = x0 + 64 + q * ((len2 * .52) / 7);
@@ -655,10 +458,38 @@ function drawBoat(){
         el('circle', { cx:qx, cy:cy + bw - 5, r:3.4 }, rg2);
       }
     }
-    if (CFG.deck.indexOf('divedoor') > -1)
+    if (C.deck.indexOf('divedoor') > -1)
       el('rect', { x:cx - hl * .34, y:cy + bw - 4, width:52, height:8, rx:2, fill:'#C9A86A' }, gp);
 
+
+    /* step callout */
+    var CAL2 = {
+      2: [cx + hl * .45, cy - bw * .6, 70, -74, 'GELCOAT \u00B7 ' + COLOURS[C.colour][1].toUpperCase()],
+      3: [cx - hl * .12 + cw / 2, cy - bw * .78, 90, -62,
+          ({ open:'OPEN CONSOLE', ttop:'T-TOP', hardtop:'HARDTOP', pilot:'ENCLOSED PILOTHOUSE' })[C.top]],
+      4: [x0 - 20, cy, -100, -96, nEng + ' \u00D7 OUTBOARD'],
+      5: [x0 + len2 * .34, cy + bw, 80, 72, 'DECK & COCKPIT \u00B7 ' + C.deck.length + ' FITTED'],
+      6: [cx - hl * .12 + 50, cy, -140, -86, 'HELM \u00B7 ' + C.helm.length + ' FITTED'],
+      7: [x0 + 86, cy + bw * .55, -66, 78, 'COMFORT \u00B7 ' + C.comfort.length + ' FITTED']
+    };
+    if (CAL2[step]) callout(svg, CAL2[step][0], CAL2[step][1], CAL2[step][2], CAL2[step][3], CAL2[step][4]);
+
     dim(svg, x0, x1, 392, 'DECK PLAN  \u00B7  ' + nEng + ' \u00D7 OUTBOARD  \u00B7  ' + L + ' FT');
+  }
+
+
+  function callout(p, x, y, dx, dy, text){
+    if (!text) return;
+    var lx = x + dx, ly = y + dy, end = lx + (dx < 0 ? -12 : 12);
+    var q = el('g', { class:'cal' }, p);
+    el('circle', { cx:x, cy:y, r:4.5, fill:'none', stroke:'#C9A86A', 'stroke-width':1.6 }, q);
+    el('circle', { cx:x, cy:y, r:1.8, fill:'#C9A86A' }, q);
+    el('path', { d:'M' + x + ',' + y + ' L' + lx + ',' + ly + ' H' + end,
+                 fill:'none', stroke:'#C9A86A', 'stroke-width':1.2, 'stroke-opacity':.8 }, q);
+    var t = el('text', { x:end + (dx < 0 ? -7 : 7), y:ly + 4, fill:'#C9A86A',
+      'text-anchor': dx < 0 ? 'end' : 'start',
+      'font-family':'IBM Plex Mono, monospace', 'font-size':11.5, 'letter-spacing':'.1em' }, q);
+    t.textContent = text;
   }
 
   function dim(p, a, b2, y, text){
@@ -672,9 +503,9 @@ function drawBoat(){
   var TOPN = { open:'Open console', ttop:'T-top', hardtop:'Hardtop', pilot:'Enclosed pilothouse' };
   var PWRN = { twin:'Twin', triple:'Triple', quad:'Quad' };
   $('#hudLen').textContent = L + ' ft';
-  $('#hudTop').textContent = TOPN[CFG.top];
-  $('#hudPwr').textContent = PWRN[CFG.power] + ' outboard';
-  $('#hudCol').textContent = COLOURS[CFG.colour][1];
+  $('#hudTop').textContent = TOPN[C.top];
+  $('#hudPwr').textContent = PWRN[C.power] + ' outboard';
+  $('#hudCol').textContent = COLOURS[C.colour][1];
 }
 
 /* ---------- steps + options ---------- */
@@ -714,15 +545,57 @@ function renderOpts(){
     }).join('') + '</div>';
 
   } else if (s.type === 'brief') {
-    h += '<dl class="brief">' + briefRows().map(function(r){
-      return '<div class="brief__row'+(r[2] ? ' brief--full' : '')+'"><dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd></div>';
-    }).join('') + '</dl>';
-    h += '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">' +
-         '<button class="btn btn--brass" id="bSend"><span>Send this brief to the yard</span> <i class="arw"></i></button>' +
-         '<button class="btn btn--sm" id="bCopy"><span>Copy as text</span></button></div>' +
-         '<p class="fine" id="bOut" style="margin-top:12px"></p>';
-  }
+    h += '<div class="bwrap">';
 
+    h += '<div class="bhd"><div><span class="bref mono">Reference ' + briefRef() + '</span>' +
+         '<h3>Your Halul, as specified</h3></div>' +
+         '<div class="bacts">' +
+         '<button class="btn btn--sm" type="button" id="bCopy"><span>Copy</span></button>' +
+         '<button class="btn btn--sm" type="button" id="bPrint"><span>Print</span></button>' +
+         '</div></div>';
+
+    h += '<div class="bkey">' +
+         '<div><small>Length</small><b>Halul ' + CFG.length + ' ft</b></div>' +
+         '<div><small>Finish</small><b>' + esc(COLOURS[CFG.colour][1]) + '</b></div>' +
+         '<div><small>Topside</small><b>' + esc(optOf('top', CFG.top)[0]) + '</b></div>' +
+         '<div><small>Power</small><b>' + esc(optOf('power', CFG.power)[0]) + '</b></div>' +
+         '<div><small>Fitted options</small><b>' + (CFG.deck.length + CFG.helm.length + CFG.comfort.length) + '</b></div>' +
+         '</div>';
+
+    h += '<div class="bgrid">' +
+         section('Intended use', 'purpose', 'single') +
+         section('Hull finish', 'colour', 'swatch') +
+         section('Shade and shelter', 'top', 'single') +
+         section('Engines', 'power', 'single') +
+         section('Deck and cockpit', 'deck', 'multi') +
+         section('Helm and electronics', 'helm', 'multi') +
+         section('Comfort and finish', 'comfort', 'multi') +
+         '</div>';
+
+    h += '<div class="bnext"><h4>What happens next</h4><ol>' +
+         NEXT.map(function (n, k) {
+           return '<li><span class="bnum">0' + (k + 1) + '</span><div><b>' + esc(n[0]) +
+                  '</b><em>' + esc(n[1]) + '</em><p>' + esc(n[2]) + '</p></div></li>';
+         }).join('') + '</ol></div>';
+
+    h += '<form class="bform" id="bForm" novalidate>' +
+         '<h4>Send this brief to the Halul Boats team</h4>' +
+         '<p class="fine">Nothing here is binding. We reply within one working day.</p>' +
+         '<div class="bform__row">' +
+         '<label>Name <i>*</i><input id="bN" type="text" autocomplete="name" required></label>' +
+         '<label>Email <i>*</i><input id="bE" type="email" autocomplete="email" required></label>' +
+         '</div>' +
+         '<div class="bform__row">' +
+         '<label>Telephone<input id="bT" type="tel" autocomplete="tel"></label>' +
+         '<label>Where she will be kept<input id="bB" type="text" placeholder="Marina or berth"></label>' +
+         '</div>' +
+         '<label>Anything else we should know<textarea id="bMsgTxt" rows="3" placeholder="Timing, who is usually aboard, what you are unhappy about on the boat you have now."></textarea></label>' +
+         '<button class="btn btn--brass" type="submit"><span>Send to the Halul Boats team</span> <i class="arw"></i></button>' +
+         '<p class="fine" id="bOut"></p>' +
+         '</form>';
+
+    h += '</div>';
+  }
   h += '<div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.6" stroke-linecap="round"/></svg><p>'+s.note+'</p></div>';
   $('#opts').innerHTML = h;
 
@@ -760,7 +633,60 @@ function briefText(){
   }).join('\n');
 }
 
+
+/* ---------- hover preview: see an option before committing to it -------- */
+function clone(){ var c = {}; for (var k in CFG) c[k] = CFG[k] instanceof Array ? CFG[k].slice() : CFG[k]; return c; }
+function previewOn(v){
+  var s = STEPS[step]; if (!s || !s.key) return;
+  var c = clone();
+  if (s.type === 'multi') { var i = c[s.key].indexOf(v); if (i > -1) c[s.key].splice(i, 1); else c[s.key].push(v); }
+  else c[s.key] = v;
+  PREVIEW = c; drawBoat();
+}
+function previewOff(){ if (PREVIEW) { PREVIEW = null; drawBoat(); } }
+var hoverLock = null;   /* the option just clicked — do not re-preview it under the cursor */
+function pulse(){
+  var box = $('.stage__box'); if (!box) return;
+  box.classList.remove('pulse'); void box.offsetWidth; box.classList.add('pulse');
+}
+
+
+function optOf(key, val){
+  for (var i = 0; i < STEPS.length; i++) {
+    var st = STEPS[i];
+    if (st.key !== key) continue;
+    if (st.type === 'swatch') return [COLOURS[val][1], COLOURS[val][2]];
+    for (var j = 0; j < st.opts.length; j++)
+      if (st.opts[j][0] === val) return [st.opts[j][1], st.opts[j][2] || ''];
+  }
+  return [val, ''];
+}
+function section(title, key, type){
+  var v = CFG[key], rows;
+  if (type === 'multi') {
+    if (!v.length) return '<div class="bsec"><h4>' + esc(title) + '</h4><p class="bnone">Nothing selected at this step.</p></div>';
+    rows = v.map(function (x) { var d = optOf(key, x);
+      return '<li><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></li>'; }).join('');
+  } else {
+    var d = optOf(key, v);
+    rows = '<li><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></li>';
+  }
+  return '<div class="bsec"><h4>' + esc(title) + '</h4><ul class="blist">' + rows + '</ul></div>';
+}
+var NEXT = [
+  ['We read it', 'Within one working day', 'A member of the yard reads your brief \u2014 not a sales desk. If anything in it is unclear or contradicts itself, we come back with questions before we come back with numbers.'],
+  ['Honest numbers', 'Three to five working days', 'A written indication against the scope you have set, with the assumptions stated. If the brief and the budget disagree, we say so at this point rather than at handover.'],
+  ['Come and see', 'At your convenience', 'Walk the shed, stand next to a hull of the length you have chosen, and see one halfway through lamination. A sea trial can be arranged with a little notice.'],
+  ['Design freeze', 'When you are ready', 'General arrangement, sections, weight study and a signed specification. Only at this point does anything become binding \u2014 and changes after it go through a variation order.']
+];
+function briefRef(){
+  var k = CFG.length + CFG.colour.charAt(0) + CFG.top.charAt(0) + CFG.power.charAt(0) +
+          (CFG.deck.length + CFG.helm.length + CFG.comfort.length);
+  return 'HB-' + k.toUpperCase() + '-' + String(Date.now()).slice(-4);
+}
+
 function goStep(n){
+  hoverLock = null; PREVIEW = null;
   step = Math.max(0, Math.min(STEPS.length - 1, n));
   renderSteps(); renderOpts(); drawBoat();
 }
@@ -792,20 +718,63 @@ function goStep(n){
         if (s.key === 'purpose') applyPurpose(v);
         if (s.key === 'length' && +v >= 44 && CFG.power === 'twin') CFG.power = 'quad';
       }
-      renderOpts(); drawBoat(); renderSteps();
+      hoverLock = v;
+      PREVIEW = null;
+      renderOpts(); drawBoat(); renderSteps(); pulse();
       return;
     }
     if (e.target.closest('#bCopy')) {
       var t = briefText();
-      try { navigator.clipboard.writeText(t); $('#bOut').textContent = 'Brief copied to your clipboard.'; }
-      catch (err) { $('#bOut').textContent = 'Select and copy the summary above.'; }
+      try { navigator.clipboard.writeText(t); $('#bOut').className = 'fine fok';
+            $('#bOut').textContent = 'Brief copied to your clipboard.'; }
+      catch (err) { $('#bOut').className = 'fine';
+            $('#bOut').textContent = 'Select and copy the summary above.'; }
     }
-    if (e.target.closest('#bSend')) {
-      var m = $('#fM');
-      if (m) m.value = 'My configured brief:\n\n' + briefText();
-      $('#contact').scrollIntoView({ behavior:'smooth' });
-      setTimeout(function(){ var n = $('#fN'); if (n) n.focus(); }, 700);
-    }
+    if (e.target.closest('#bPrint')) print();
+  });
+
+  /* hover an option to see it on the drawing before committing */
+  $('#opts').addEventListener('mouseover', function (e) {
+    var b = e.target.closest && e.target.closest('.opt'); if (!b) return;
+    var v = b.getAttribute('data-v');
+    if (v === hoverLock) return;              /* the one just clicked: show the real result */
+    if (!b.classList.contains('on')) previewOn(v);
+  });
+  $('#opts').addEventListener('mouseout', function (e) {
+    var b = e.target.closest && e.target.closest('.opt'); if (!b) return;
+    if (b.contains(e.relatedTarget)) return;
+    if (b.getAttribute('data-v') === hoverLock) hoverLock = null;
+    previewOff();
+  });
+  $('#opts').addEventListener('focusin', function (e) {
+    var b = e.target.closest && e.target.closest('.opt'); if (!b) return;
+    var v = b.getAttribute('data-v');
+    if (v !== hoverLock && !b.classList.contains('on')) previewOn(v);
+  });
+  $('#opts').addEventListener('focusout', previewOff);
+
+  /* brief submit */
+  $('#opts').addEventListener('submit', function (e) {
+    if (!e.target.closest('#bForm')) return;
+    e.preventDefault();
+    var n = $('#bN'), m = $('#bE'), out = $('#bOut'), bad = false;
+    [n, m].forEach(function (x) { x.classList.remove('bad'); });
+    if (!n.value.trim()) { n.classList.add('bad'); bad = true; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim())) { m.classList.add('bad'); bad = true; }
+    if (bad) { out.className = 'fine'; out.textContent = 'A name and a working email are both needed.'; return; }
+    var ref = briefRef();
+    $('#bForm').innerHTML =
+      '<div class="bdone">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.6 12.3l3 3 5.8-6.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<h4>Your brief is with the yard.</h4>' +
+      '<p>Reference <b>' + ref + '</b>, sent to the Halul Boats team in Doha. A member of the yard will read it and come back to ' +
+      esc(m.value.trim()) + ' within one working day \u2014 with questions first if anything needs clarifying, then with honest numbers against the scope you have set.</p>' +
+      '<p class="fine">Keep the reference. Quoting it saves repeating the specification.</p>' +
+      '<div class="bdone__act">' +
+      '<button class="btn btn--sm" type="button" id="bPrint2"><span>Print this brief</span></button>' +
+      '<a class="btn btn--sm btn--ghost" href="tel:+97470705351"><span>Call the yard instead</span></a>' +
+      '</div></div>';
+    var p2 = $('#bPrint2'); if (p2) p2.addEventListener('click', function () { print(); });
   });
 
   $('#vbtns').addEventListener('click', function(e){
@@ -824,22 +793,13 @@ function applyPurpose(p){
   else                      { CFG.deck = ['bowsun','lounge']; CFG.helm = ['twin','radar']; CFG.comfort = ['ac','lights','audio','shower']; CFG.top = 'hardtop'; }
 }
 
-/* ---------------------------------------------------------- contact form */
-(function(){
-  var f = $('#frm'); if (!f) return;
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var n = $('#fN'), m = $('#fE'), out = $('#fMsg'), bad = false;
-    [n, m].forEach(function(x){ x.classList.remove('bad'); });
-    if (!n.value.trim()) { n.classList.add('bad'); bad = true; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim())) { m.classList.add('bad'); bad = true; }
-    if (bad) { out.className = 'fine'; out.textContent = 'A name and a working email are both needed.'; return; }
-    out.className = 'fine fok';
-    out.textContent = 'Thank you — the yard will come back within one working day.';
-    f.reset();
-  });
+/* preset from ?len=NN, then draw */
+(function () {
+  var m = /[?&]len=(\d+)/.exec(location.search);
+  if (m && ['33','36','38','40','44','52'].indexOf(m[1]) > -1) {
+    CFG.length = m[1];
+    if (+m[1] >= 44 && CFG.power === 'twin') CFG.power = 'quad';
+    if (typeof goStep === 'function') goStep(1);
+  }
 })();
-
-addEventListener('scroll', arm, { passive:true });
-arm();
 })();
