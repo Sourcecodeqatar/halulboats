@@ -782,8 +782,8 @@ ${phero({
     <div class="dls rv" style="margin-top:40px">
       <div class="dl">
         ${ic('doc')}
-        <div><b>Company profile</b><small>12 pages &middot; PDF &middot; 2.1 MB</small>
-        <button class="btn btn--ghost btn--sm" type="button" data-file="${A}files/Halul-Boats-Company-Profile-2026.pdf" data-name="Company profile (12 pages)"><span>Download</span> <i class="arw"></i></button></div>
+        <div><b>Company profile</b><small>15 pages &middot; PDF &middot; 335 KB</small>
+        <button class="btn btn--ghost btn--sm" type="button" data-file="${A}files/Halul-Boats-Company-Profile-2027.pdf" data-name="Company Profile (15 pages)"><span>Download</span> <i class="arw"></i></button></div>
       </div>
       <div class="dl">
         ${ic('doc')}
@@ -825,7 +825,7 @@ ${phero({
   <div class="wrap">
     <div class="dlb">
       <article class="dlc">
-        <span class="dlc__badge mono">12 pages</span>
+        <span class="dlc__badge mono">15 pages</span>
         <figure class="dlc__cv"><img src="${A}img/m44.jpg" alt="Halul Boats company profile"><span class="dlc__sp">Company<br>Profile</span></figure>
         <div class="dlc__b">
           <h3>Company Profile</h3>
@@ -836,7 +836,7 @@ ${phero({
             <li>Engineering standards and the Gulf specification</li>
             <li>Service, warranty and after-delivery care</li>
           </ul>
-          <button class="btn btn--brass" type="button" data-file="${A}files/Halul-Boats-Company-Profile-2026.pdf" data-name="Company Profile (12 pages)"><span>Download the profile</span> <i class="arw"></i></button>
+          <button class="btn btn--brass" type="button" data-file="${A}files/Halul-Boats-Company-Profile-2027.pdf" data-name="Company Profile (12 pages)"><span>Download the profile</span> <i class="arw"></i></button>
           <p class="fine">PDF &middot; A4 &middot; 2.1 MB</p>
         </div>
       </article>

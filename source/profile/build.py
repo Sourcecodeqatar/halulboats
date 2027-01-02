@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Halul Boats — Company Profile 2026. Dark, illustrated, A4."""
+"""Halul Boats — Company Profile 2027. Dark, illustrated, A4."""
 import sys; sys.path.insert(0, '/home/claude/profile/lib')
 import art
 from art import hull, topside, engines, swells
@@ -10,7 +10,7 @@ PAPER='#F4F1EA'
 
 def page(cls, inner, foot=None, head=None):
     h = f'<div class="rh"><img src="img/logo-light.png" alt=""><span>{head}</span></div>' if head else ''
-    f = f'<div class="rf"><span>HB/CP/2026</span><span>Page <b>{foot}</b></span></div>' if foot else ''
+    f = f'<div class="rf"><span>HB/CP/2027</span><span>Page <b>{foot}</b></span></div>' if foot else ''
     return f'<section class="page {cls}">{h}<div class="pad">{inner}</div>{f}</section>\n'
 
 def eyebrow(t): return f'<p class="eyebrow">{t}</p>'
@@ -361,13 +361,13 @@ P.append(f'''<section class="page cover">
   <div class="art">{art_cover()}</div>
   <div class="band"></div>
   <img class="lg" src="img/logo-light.png" alt="Halul Boats">
-  <span class="tag">Company Profile 2026</span>
+  <span class="tag">Company Profile 2027</span>
   <div class="panel">
     <h1>Built in Doha.<em>Built for this sea.</em></h1>
-    <p class="sub">Twenty-two years, five hundred hulls and sixty government builds from one yard
+    <p class="sub">Twenty-three years, five hundred hulls and sixty government builds from one yard
       in the New Industrial Area &mdash; designed, laminated, rigged, commissioned and serviced
       under a single roof.</p>
-    <div class="meta"><span>Halul Boats &middot; State of Qatar</span><span>Edition 2026</span></div>
+    <div class="meta"><span>Halul Boats &middot; State of Qatar</span><span>Edition 2027</span></div>
   </div>
 </section>
 ''')
@@ -387,7 +387,7 @@ P.append(page('', f'''{eyebrow('The argument, in short')}
     the yard that answers the warranty call.</p></div>
 </div>
 <div class="stats mt6">
-  <div><b>22</b><span>Years building</span></div>
+  <div><b>23</b><span>Years building</span></div>
   <div><b>500+</b><span>Hulls delivered</span></div>
   <div><b>60</b><span>Government builds</span></div>
   <div><b>100%</b><span>Qatari owned</span></div>
@@ -405,12 +405,12 @@ P.append(page('', f'''{eyebrow('The argument, in short')}
     <div class="toc__s"><b>Four</b><h4>Build, service and care</h4><em>13</em></div>
     <div class="toc__s"><b>Five</b><h4>Why Halul, and how to begin</h4><em>15</em></div>
   </div>
-</div>''', '02', 'Company Profile 2026'))
+</div>''', '02', 'Company Profile 2027'))
 
 # 03 divider one
 P.append(page('dv', f'''<span class="no">01</span>
 <h2>The company</h2>
-<p>Twenty-two years, one site, and a crew that has faired several hundred hulls before the one
+<p>Twenty-three years, one site, and a crew that has faired several hundred hulls before the one
   in front of them.</p>
 <div class="art">{art_heritage()}</div>
 <div class="idx">
@@ -426,7 +426,7 @@ P.append(page('', f'''{eyebrow('Who we are')}
   people who laid the first ply are the people who hand over the keys.</p>
 <div class="facts mt6">
   <div><dt>Legal name</dt><dd>Halul Boats<small>Boat manufacturing</small></dd></div>
-  <div><dt>Established</dt><dd>2004<small>Twenty-two years of continuous operation</small></dd></div>
+  <div><dt>Established</dt><dd>2004<small>Twenty-three years of continuous operation</small></dd></div>
   <div><dt>Ownership</dt><dd>100% Qatari owned</dd></div>
   <div><dt>Principal facility</dt><dd>New Industrial Area, Doha<small>Design, lofting, moulding, lamination, fit-out, finishing</small></dd></div>
   <div><dt>Additional presence</dt><dd>Al Wakrah &middot; Al Rayyan</dd></div>
@@ -487,7 +487,7 @@ P.append(page('', f'''{eyebrow('The yard')}
   <div class="card">{ic('bolt')}<h4>Systems</h4><p>Electrical, plumbing, fuel, HVAC, propulsion and electronics, commissioned and tested before handover.</p></div>
   <div class="card">{ic('check')}<h4>Finishing</h4><p>Fairing, gelcoat and paint &mdash; what separates a boat that looks good on day one from one that still does in year eight.</p></div>
 </div>
-<blockquote class="pull mt6"><span>Accumulated, specific knowledge is the asset a twenty-two year
+<blockquote class="pull mt6"><span>Accumulated, specific knowledge is the asset a twenty-three year
   yard has and a new one does not.</span><cite>The crew &middot; New Industrial Area, Doha</cite></blockquote>
 <div class="grid g3 mt6">
   <div class="card"><span class="lbl">Tenure</span><span class="val">Permanent crew</span><p>Long-tenured, not hired per project. The same hands across hundreds of hulls.</p></div>
@@ -651,12 +651,12 @@ P.append(f'''<section class="page closing">
     </div>
   </div>
   {art_closing()}
-  <span class="sig">Halul Boats &middot; Company Profile 2026 &middot; HB/CP/2026</span>
+  <span class="sig">Halul Boats &middot; Company Profile 2027 &middot; HB/CP/2027</span>
 </section>''')
 
 HTML = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Halul Boats — Company Profile 2026</title>
+<title>Halul Boats — Company Profile 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
