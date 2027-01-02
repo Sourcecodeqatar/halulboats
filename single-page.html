@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halul Boats</title>
+<meta name="claude:search" content="Website for Halul Boats, a Qatari boat builder in Doha that has built over five hundred hulls since 2004. Visitors browse the fleet from 33 to 52 feet, read how the hulls are engineered for the Arabian Gulf, configure a boat with a build-your-own tool, and send an enquiry. Dark cinematic marine design with a looping video hero, animated water, scroll reveals and a crimson accent.">
+<meta name="description" content="Halul Boats — boat builder, service yard and refit house in Doha, Qatar. Built for the rough seas since 2004.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__sea"></div>
+  <div class="loader__inner">
+    <p class="loader__est mono">Doha &middot; State of Qatar &middot; Est. 2004</p>
+
+    <!-- the wordmark fills with the sea as the page loads -->
+    <div class="loader__mark">
+      <img src="img/logo-light.png" alt="Halul Boats" class="loader__ghost">
+      <div class="loader__fill" id="loaderFill">
+        <img src="img/logo-light.png" alt="" aria-hidden="true">
+        <span class="loader__crest"></span>
+      </div>
+    </div>
+
+    <div class="loader__meter">
+      <span class="loader__stage" id="loaderStage">Laying up the hull</span>
+      <span class="loader__pct mono" id="loaderPct">00</span>
+    </div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+    <p class="loader__txt">Built for the rough seas</p>
+  </div>
+</div>
+
+<svg class="lampats" aria-hidden="true" width="0" height="0" focusable="false"><defs>
+  <linearGradient id="lp-gel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity=".1"/>
+  </linearGradient>
+  <pattern id="lp-skin" width="48" height="12" patternUnits="userSpaceOnUse">
+    <rect width="48" height="5" y="1" fill="#000" opacity=".1"/><rect width="48" height="1.5" y="8" fill="#fff" opacity=".35"/>
+  </pattern>
+  <pattern id="lp-csm" width="24" height="24" patternUnits="userSpaceOnUse">
+    <g stroke="#000" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round">
+      <path d="M2 5l6 3M13 2l4 6M19 12l4 2M3 16l7-2M14 18l5 4M6 21l5 1M9 10l5-3"/></g>
+    <g stroke="#fff" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round">
+      <path d="M4 11l5 4M16 7l6 1M10 19l6-3"/></g>
+  </pattern>
+  <pattern id="lp-biax" width="14" height="14" patternUnits="userSpaceOnUse">
+    <path d="M-2 2L2 -2M0 14L14 0M12 16L16 12" stroke="#000" stroke-opacity=".3" stroke-width="2.6"/>
+    <path d="M-2 12L2 16M0 0L14 14M12 -2L16 2" stroke="#fff" stroke-opacity=".3" stroke-width="2.6"/>
+  </pattern>
+  <pattern id="lp-foam" width="16" height="14" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2">
+      <circle cx="4" cy="4" r="3.4"/><circle cx="12" cy="11" r="3.4"/><circle cx="12" cy="-3" r="3.4"/><circle cx="-4" cy="11" r="3.4"/></g>
+  </pattern>
+  <pattern id="lp-weave" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="6" height="6" fill="#000" opacity=".22"/><rect x="6" y="6" width="6" height="6" fill="#000" opacity=".22"/>
+    <rect x="6" width="6" height="6" fill="#fff" opacity=".16"/><rect y="6" width="6" height="6" fill="#fff" opacity=".16"/>
+  </pattern>
+  <pattern id="lp-resin" width="10" height="10" patternUnits="userSpaceOnUse">
+    <path d="M-2 2L2 -2M0 10L10 0M8 12L12 8" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/>
+  </pattern>
+</defs></svg>
+<div class="scrollbar" id="scrollbar" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="nav__brand" href="#top" aria-label="Halul Boats, home">
+      <img class="lg-pale" src="img/logo-light.png" alt="Halul Boats">
+      <img class="lg-ink" src="img/logo-dark.png" alt="" aria-hidden="true">
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#fleet">Fleet</a>
+      <a href="#craft">Craft</a>
+      <a href="#gulf">The Gulf</a>
+      <a href="#journey">Build</a>
+      <a href="#configure">Design Yours</a>
+      <a href="#service">Service</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav__act">
+      <button class="themer" id="themer" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.6 12H5M19 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+      <button class="btn btn--solid btn--sm" data-enquire="General enquiry">Enquire</button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobnav" id="mobnav" aria-hidden="true">
+  <a href="#fleet">Fleet</a><a href="#craft">Craft</a><a href="#gulf">The Gulf</a>
+  <a href="#journey">Build</a><a href="#buildup">Layer by layer</a><a href="gallery.html">Gallery</a><a href="#configure">Design Yours</a><a href="#service">Service</a>
+  <a href="#about">About</a><a href="#contact">Contact</a>
+  <a class="mono mobnav__tel" href="tel:+97470705351">+974 7070 5351</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <video class="hero__v" id="heroV" poster="media/hero-poster.jpg" autoplay muted loop playsinline preload="auto">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero__scrim"></div>
+  <canvas class="hero__wave" id="heroWave" aria-hidden="true"></canvas>
+
+  <div class="hero__in">
+    <p class="eyebrow eyebrow--light"><span class="eyebrow__rule"></span>Est. 2004 &nbsp;·&nbsp; Doha, State of Qatar</p>
+    <h1 class="hero__h">
+      <span class="ln"><span>Built for the</span></span>
+      <span class="ln"><span><em>rough seas.</em></span></span>
+    </h1>
+    <p class="hero__p">Twenty-two years. Five hundred hulls. One yard in Doha that designs, builds, commissions and services every boat it sells — and still answers the telephone.</p>
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#fleet">Explore the fleet <i class="arr"></i></a>
+      <a class="btn btn--ghost" href="#configure">Design your Halul</a>
+    </div>
+  </div>
+
+  <div class="hero__stats">
+    <div><b class="count" data-to="22">22</b><span>Years building</span></div>
+    <div><b class="count" data-to="500" data-suffix="+">500+</b><span>Hulls delivered</span></div>
+    <div><b class="count" data-to="60">60</b><span>Government builds</span></div>
+    <div><b>100%</b><span>Qatari owned</span></div>
+  </div>
+
+  <a class="hero__cue" href="#intro" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marq" aria-hidden="true">
+  <div class="marq__t">
+    <span>Built for the rough seas</span><i>◆</i><span>Designed, built &amp; serviced in Qatar</span><i>◆</i>
+    <span>12 to 60 feet</span><i>◆</i><span>500+ hulls delivered</span><i>◆</i><span>100% Qatari owned</span><i>◆</i>
+    <span>Built for the rough seas</span><i>◆</i><span>Designed, built &amp; serviced in Qatar</span><i>◆</i>
+    <span>12 to 60 feet</span><i>◆</i><span>500+ hulls delivered</span><i>◆</i><span>100% Qatari owned</span><i>◆</i>
+  </div>
+</div>
+
+<!-- ============ INTRO ============ -->
+<section class="sec intro" id="intro">
+  <div class="wrap grid2">
+    <div class="rv">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>The yard</p>
+      <h2 class="h2">A boat builder.<br>Not an assembler,<br>not an importer.</h2>
+      <p class="lead">Hulls are designed, tooled, laminated, fitted out, commissioned and warranted from a single facility in Doha's New Industrial Area — by a permanent crew that has, in many cases, been here over a decade.</p>
+      <p>We build for private owners and for government agencies, and the second group is the reason the first group gets a better boat. A patrol craft is inspected by people paid to find fault, against a written acceptance standard, before anyone signs. That routine — written specification, recorded inspection, signed acceptance — is applied to every hull that leaves the yard.</p>
+      <ul class="ticks">
+        <li>Nothing structural is subcontracted</li>
+        <li>Owner inspection welcomed at every stage</li>
+        <li>The yard that laid the first ply answers the warranty call</li>
+      </ul>
+      <a class="lnk" href="#about">More about the yard <i class="arr"></i></a>
+    </div>
+    <div class="intro__art rv rv--d1">
+      <div class="plx" data-plx="18"><img src="img/t-38.jpg" alt="A Halul 38 under way off Doha" loading="lazy"></div>
+      <div class="intro__badge">
+        <b class="mono">01</b>
+        <span>One site,<br>end to end</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLEET ============ -->
+<section class="sec sec--dark fleet" id="fleet">
+  <canvas class="secwave" data-wave aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sechead rv">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Section one &nbsp;·&nbsp; The fleet</p>
+      <h2 class="h2">Ten build lengths.<br>And the one that doesn't exist yet.</h2>
+      <p class="lead">Every hull is built to standard specification, to an enhanced signature specification, or as a full bespoke commission where only the hull form carries over.</p>
+    </div>
+
+    <div class="filters rv" role="tablist" aria-label="Filter the fleet">
+      <button class="chip is-on" data-f="all" role="tab" aria-selected="true">All craft</button>
+      <button class="chip" data-f="day" role="tab" aria-selected="false">Day &amp; sports</button>
+      <button class="chip" data-f="offshore" role="tab" aria-selected="false">Family &amp; offshore</button>
+      <button class="chip" data-f="flag" role="tab" aria-selected="false">Flagship &amp; bespoke</button>
+    </div>
+
+    <div class="fleetgrid" id="fleetGrid"></div>
+    <p class="fleetempty" id="fleetEmpty" hidden>The 12 ft sports tender, the 17 ft tender and the Alwafy 29 are built to order and photographed on request. <button class="lnk" data-enquire="Please send me details and photographs of the day and sports craft under 30 ft.">Ask the yard for details <i class="arr"></i></button></p>
+
+    <div class="fleetnote rv mono">
+      Dimensions are nominal and vary with final specification. Propulsion, electronics and optional systems are specified and quoted separately.
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRAFT ============ -->
+<section class="sec craft" id="craft">
+  <div class="wrap">
+    <div class="sechead rv">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Section two &nbsp;·&nbsp; Craft &amp; engineering</p>
+      <h2 class="h2">Built for this sea.<br>Not adapted to it.</h2>
+      <p class="lead">A moderate-to-deep-V planing form with generous beam, shallow draft, reversed spray chines and longitudinal lifting strakes. Every choice answers where the boat will actually be used.</p>
+    </div>
+
+    <div class="hullwrap rv">
+      <div class="hullgrid">
+        <figure class="hullstage">
+          <svg class="hull" id="hullSvg" viewBox="14 52 858 300" role="img"
+               aria-label="Midship hull section showing beam, draft, deadrise and the reversed spray chine">
+            <defs>
+              <linearGradient id="hullWater" x1="0" y1="0" x2="0" y2="1">
+                <stop class="hw0" offset="0"/><stop class="hw1" offset="1"/>
+              </linearGradient>
+            </defs>
+
+            <!-- the sea the section sits in -->
+            <g class="hull__water">
+              <g class="hull__lap">
+                <path d="M0,237.2 L25,238.2 L50,238.2 L75,237.6 L100,237.2 L125,237.4 L150,238.2 L175,238.7 L200,238.3 L225,236.8 L250,234.7 L275,233.0 L300,232.5 L325,233.1 L350,234.3 L375,235.1 L400,235.3 L425,234.9 L450,234.8 L475,235.6 L500,237.1 L525,238.9 L550,239.9 L575,239.7 L600,238.3 L625,236.6 L650,235.5 L675,235.2 L700,235.5 L725,235.6 L750,235.0 L775,233.7 L800,232.6 L825,232.3 L850,233.4 L875,235.3 L900,237.2 L900,420 L0,420 Z"/><path d="M0,237.2 L25,238.2 L50,238.2 L75,237.6 L100,237.2 L125,237.4 L150,238.2 L175,238.7 L200,238.3 L225,236.8 L250,234.7 L275,233.0 L300,232.5 L325,233.1 L350,234.3 L375,235.1 L400,235.3 L425,234.9 L450,234.8 L475,235.6 L500,237.1 L525,238.9 L550,239.9 L575,239.7 L600,238.3 L625,236.6 L650,235.5 L675,235.2 L700,235.5 L725,235.6 L750,235.0 L775,233.7 L800,232.6 L825,232.3 L850,233.4 L875,235.3 L900,237.2 L900,420 L0,420 Z" transform="translate(900,0)"/>
+              </g>
+            </g>
+
+            <!-- hull interior reads dry against the water behind it -->
+            <path class="hull__fill" d="M200 170 L200 222 L228 248 L450 326 L672 248 L700 222 L700 170 Z"/>
+
+            <g class="hull__dim">
+              <line x1="200" y1="92" x2="700" y2="92"></line>
+              <line x1="200" y1="82" x2="200" y2="102"></line>
+              <line x1="700" y1="82" x2="700" y2="102"></line>
+            </g>
+            <text class="hull__lb" x="450" y="78" text-anchor="middle">BEAM 11.0 &#8211; 11.5 FT</text>
+
+            <line class="hull__wl" x1="138" y1="232" x2="788" y2="232" stroke-dasharray="7 6"></line>
+            <text class="hull__lb hull__lb--s" x="128" y="236" text-anchor="end">DESIGN WATERLINE</text>
+
+            <path class="hull__shell" d="M200 170 L200 222 L228 248 L444 322 L450 326 L456 322 L672 248 L700 222 L700 170"></path>
+            <path class="hull__skin" d="M212 170 L212 220 L238 244 L450 314 L662 244 L688 220 L688 170"></path>
+            <line class="hull__deck" x1="212" y1="180" x2="688" y2="180"></line>
+            <g class="hull__grid">
+              <rect x="296" y="244" width="24" height="32"></rect>
+              <rect x="580" y="244" width="24" height="32"></rect>
+              <rect x="434" y="282" width="32" height="38"></rect>
+            </g>
+            <g class="hull__chine">
+              <path d="M672 248 l22 -5 l-5 13 z"></path>
+              <path d="M228 248 l-22 -5 l5 13 z"></path>
+            </g>
+            <path class="hull__arc" d="M450 312 A 44 44 0 0 1 484 324"></path>
+            <text class="hull__note" x="498" y="330">20&#176;&#8211;24&#176; deadrise</text>
+            <g class="hull__dim hull__dim--v">
+              <line x1="742" y1="232" x2="742" y2="326"></line>
+              <line x1="734" y1="232" x2="750" y2="232"></line>
+              <line x1="734" y1="326" x2="750" y2="326"></line>
+            </g>
+            <text class="hull__lb hull__lb--s" x="758" y="268">DRAFT</text>
+            <text class="hull__lb hull__lb--s" x="758" y="284">2.3 &#8211; 3.0 FT</text>
+
+            <!-- hotspots, tied to the cards alongside -->
+            <g class="hull__pins" id="hullPins">
+              <g class="hull__pin" data-k="beam"    transform="translate(450,92)"  tabindex="0" role="button" aria-label="Beam"><circle r="13"/><text y="4">1</text></g>
+              <g class="hull__pin" data-k="deadrise" transform="translate(487,300)" tabindex="0" role="button" aria-label="Deadrise"><circle r="13"/><text y="4">2</text></g>
+              <g class="hull__pin" data-k="draft"    transform="translate(742,316)" tabindex="0" role="button" aria-label="Draft"><circle r="13"/><text y="4">3</text></g>
+              <g class="hull__pin" data-k="chine"    transform="translate(709,266)" tabindex="0" role="button" aria-label="Chines and strakes"><circle r="13"/><text y="4">4</text></g>
+            </g>
+          </svg>
+
+          <figcaption class="hullcap">
+            <strong>Midship section</strong> &mdash; laminate build-up, structural grid and principal dimensions.
+            No core below the waterline: an impact, a grounding or a through-hull failure must never admit
+            water into a sandwich. Topsides, decks and soles are foam-cored for stiffness without weight.
+          </figcaption>
+
+          <div class="hullkey">
+            <span style="--c:var(--foam)"><i></i>Solid hand-laid GRP shell</span>
+            <span style="--c:var(--chip)"><i></i>Closed-cell PVC foam core</span>
+            <span style="--c:var(--steel)"><i></i>Stringer grid &amp; bulkheads</span>
+            <span style="--c:var(--crimson)"><i></i>Reversed spray chine</span>
+          </div>
+        </figure>
+
+        <ol class="hullspec" id="hullSpec">
+          <li data-k="beam" tabindex="0">
+            <span class="hullspec__n mono">01</span>
+            <h4>Beam <em class="mono">11.0 &#8211; 11.5 ft</em></h4>
+            <p>11.0 ft on a 33, 11.5 ft from the 36 upward. Beam costs a little top speed and buys stability, deck space, and a platform that stays comfortable when twelve people move to one side.</p>
+          </li>
+          <li data-k="deadrise" tabindex="0">
+            <span class="hullspec__n mono">02</span>
+            <h4>Deadrise <em class="mono">20&#176; &#8211; 24&#176;</em></h4>
+            <p>Measured at midship, with more warp forward, so the forefoot cuts the chop while the aft sections stay stable and efficient. Increased at design freeze for an offshore-dominated profile.</p>
+          </li>
+          <li data-k="draft" tabindex="0">
+            <span class="hullspec__n mono">03</span>
+            <h4>Draft <em class="mono">2.3 &#8211; 3.0 ft</em></h4>
+            <p>Not a limitation &#8212; the point. A deep-draft import is excluded from a large part of the coastline an owner bought the boat to enjoy.</p>
+          </li>
+          <li data-k="chine" tabindex="0">
+            <span class="hullspec__n mono">04</span>
+            <h4>Chines &amp; strakes <em class="mono">reversed</em></h4>
+            <p>Reversed spray chines throw spray outward and down rather than into the cockpit. Longitudinal lifting strakes help the hull get up, and stay up, at lower throttle.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="lam rv">
+      <div class="lam__hd">
+        <p class="eyebrow"><span class="eyebrow__rule"></span>Laminate schedule &nbsp;·&nbsp; outside in</p>
+        <h3 class="h3">Fibreglass is not one material. It is a specification.</h3>
+        <p>The difference between a good laminate and a poor one is invisible on delivery day and decisive in year eight. Hover or tap a layer.</p>
+
+        <dl class="lamfig">
+          <div><dt>Topside laminate</dt><dd>≈ 30.6 <i>mm</i></dd></div>
+          <div><dt>Plies, hand-laid</dt><dd>7</dd></div>
+          <div><dt>Below waterline</dt><dd>solid <i>no core</i></dd></div>
+        </dl>
+
+        <figure class="lamshot">
+          <img src="img/w-helm.jpg" alt="Finished helm and console on a Halul hull" loading="lazy">
+          <figcaption>What the schedule buys: a console that is still tight after eight Gulf summers.</figcaption>
+        </figure>
+
+        <p class="lamnote">Every hull is laid against a polished female tool and consolidated by roller, ply by ply. Nothing structural is subcontracted, and the crew that laminates a hull is the crew that answers for it.</p>
+
+        <a class="lnk" href="#buildup">Watch a hull go together <i class="arr"></i></a>
+      </div>
+      <ol class="lam__list" id="lamList"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILD-UP ANIMATION ============ -->
+<section class="sec buildup" id="buildup">
+  <div class="wrap">
+    <div class="sechead rv">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Watch a hull go together</p>
+      <h2 class="h2">Seven layers, laid by hand, in order.</h2>
+      <p class="lead">A Halul hull is not moulded in one shot. It is built up ply by ply against a polished female tool, each layer consolidated by roller before the next goes down. Press play, or step through it yourself.</p>
+    </div>
+
+    <div class="bu rv rv--d1">
+      <div class="bu__stage">
+        <svg class="bu__svg" id="buSvg" viewBox="0 0 900 440" role="img"
+             aria-labelledby="buTitle" aria-describedby="buDesc2">
+          <title id="buTitle">Animated cross-section of a Halul hull laminate</title>
+          <desc id="buDesc2">Each of the seven laminate layers is laid onto the mould in sequence and consolidated with a roller.</desc>
+          <defs id="buDefs"></defs>
+          <g id="buMould"></g>
+          <g id="buLayers"></g>
+          <g id="buRoller" opacity="0"></g>
+          <g id="buAnno"></g>
+        </svg>
+
+        <div class="bu__hud">
+          <button class="bu__play is-playing" id="buPlay" type="button" aria-label="Pause the build sequence">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19.5 12 7 19.5Z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+          </button>
+          <div class="bu__pips" id="buPips" role="tablist" aria-label="Laminate layers"></div>
+          <button class="btn btn--sm" id="buPrev" type="button">Prev</button>
+          <button class="btn btn--sm" id="buNext" type="button">Next</button>
+          <span class="bu__ct" id="buCt" aria-live="off">01 / 07</span>
+        </div>
+      </div>
+
+      <aside class="bu__side">
+        <div class="bu__step" id="buStep">
+          <div class="bu__n" id="buN">01</div>
+          <h3 class="bu__t" id="buT">—</h3>
+          <p class="bu__d" id="buD">—</p>
+          <dl class="bu__meta">
+            <div><dt>Applied</dt><dd id="buM1">—</dd></div>
+            <div><dt>Cumulative</dt><dd id="buM2">—</dd></div>
+            <div><dt>Checked by</dt><dd id="buM3">—</dd></div>
+          </dl>
+        </div>
+        <p class="bu__note">Thicknesses shown are representative of a 40 ft topside schedule. Bottom panels below the waterline are solid laminate — no core — and carry additional plies of biaxial glass.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GULF ============ -->
+<section class="sec sec--dark gulf" id="gulf">
+  <div class="gulf__bg"><img src="img/w-night.jpg" alt="" loading="lazy"></div>
+  <canvas class="secwave" data-wave aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sechead sechead--c rv">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Engineered for the Arabian Gulf</p>
+      <h2 class="h2">Forty-five degrees in the air.<br>Forty parts per thousand in the water.</h2>
+      <p class="lead">Design for that — or import something that was not. A hull drawn for the Mediterranean works here. It simply will not last as well, cool as well, or ride as well.</p>
+    </div>
+    <div class="gulfgrid" id="gulfGrid"></div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="sec journey" id="journey">
+  <div class="wrap">
+    <div class="sechead rv">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Section three &nbsp;·&nbsp; Commissioning</p>
+      <h2 class="h2">From a conversation<br>to a hull with your name on it.</h2>
+      <p class="lead">Eight stages. Owner inspection welcomed at every one of them, and progress photography issued fortnightly.</p>
+    </div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="The eight build stages, scroll sideways"></div>
+  <div class="wrap railfoot">
+    <div class="railbar"><span id="railFill"></span></div>
+    <div class="raildur mono">
+      <span>Series hull <b>12–16 weeks</b></span>
+      <span>Semi-custom <b>20–28 weeks</b></span>
+      <span>Full bespoke <b>32–48 weeks</b></span>
+    </div>
+    <div class="railnav">
+      <button class="rbtn" data-rail="-1" aria-label="Previous stage">‹</button>
+      <button class="rbtn" data-rail="1" aria-label="Next stage">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFIGURATOR ============ -->
+<section class="sec sec--dark conf" id="configure">
+  <canvas class="secwave" data-wave aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sechead rv">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Design your Halul</p>
+      <h2 class="h2">Start the specification.<br>We'll finish it at the yard.</h2>
+      <p class="lead">Five choices, two minutes. You get a specification summary; we get a real brief instead of a blank contact form.</p>
+    </div>
+
+    <div class="conf__in rv">
+      <form class="conf__form" id="confForm" novalidate>
+        <div class="confstep">
+          <p class="confstep__n mono">Step 01 — Length</p>
+          <div class="opts" data-group="length">
+            <button type="button" class="opt" data-v="33 ft" data-sub="Shallow-draft day boat">33</button>
+            <button type="button" class="opt is-on" data-v="36 ft" data-sub="All-round leisure">36</button>
+            <button type="button" class="opt" data-v="38 ft" data-sub="Range and comfort">38</button>
+            <button type="button" class="opt" data-v="40 ft" data-sub="Long-range all-rounder">40</button>
+            <button type="button" class="opt" data-v="44 ft" data-sub="Quad-outboard flagship">44</button>
+            <button type="button" class="opt" data-v="52 ft" data-sub="Bespoke commission">52</button>
+          </div>
+        </div>
+
+        <div class="confstep">
+          <p class="confstep__n mono">Step 02 — How you'll use her</p>
+          <div class="opts opts--w" data-group="use">
+            <button type="button" class="opt is-on" data-v="Family &amp; entertaining" data-sub="Beam, shade and seating lead">Family &amp; entertaining</button>
+            <button type="button" class="opt" data-v="Offshore fishing" data-sub="Deadrise, tankage, live-wells">Offshore fishing</button>
+            <button type="button" class="opt" data-v="Island &amp; bank cruising" data-sub="Shallow draft is the priority">Island &amp; bank cruising</button>
+            <button type="button" class="opt" data-v="Charter &amp; commercial" data-sub="Duty cycle and durability">Charter &amp; commercial</button>
+          </div>
+        </div>
+
+        <div class="confstep">
+          <p class="confstep__n mono">Step 03 — Propulsion</p>
+          <div class="opts opts--w" data-group="prop">
+            <button type="button" class="opt" data-v="Twin outboard" data-sub="The GCC default">Twin outboard</button>
+            <button type="button" class="opt is-on" data-v="Triple outboard" data-sub="Speed and redundancy">Triple outboard</button>
+            <button type="button" class="opt" data-v="Quad outboard" data-sub="Flagship performance">Quad outboard</button>
+            <button type="button" class="opt" data-v="Inboard diesel" data-sub="Long service life, low fuel per mile">Inboard diesel</button>
+          </div>
+        </div>
+
+        <div class="confstep">
+          <p class="confstep__n mono">Step 04 — Helm &amp; climate</p>
+          <div class="opts opts--w" data-group="helm">
+            <button type="button" class="opt is-on" data-v="Open helm, hardtop" data-sub="Shade, airflow, classic">Open helm, hardtop</button>
+            <button type="button" class="opt" data-v="Enclosed pilothouse" data-sub="Air-conditioned for a Doha August">Enclosed pilothouse</button>
+            <button type="button" class="opt" data-v="Flybridge" data-sub="Second station, extra deck">Flybridge</button>
+          </div>
+        </div>
+
+        <div class="confstep">
+          <p class="confstep__n mono">Step 05 — Finish &amp; extras</p>
+          <div class="opts opts--w" data-group="extras" data-multi="1">
+            <button type="button" class="opt is-on" data-v="Teak or synthetic decking">Teak or synthetic decking</button>
+            <button type="button" class="opt" data-v="Glass-bridge electronics">Glass-bridge electronics</button>
+            <button type="button" class="opt" data-v="Underwater lighting">Underwater lighting</button>
+            <button type="button" class="opt" data-v="Gyro stabilisation">Gyro stabilisation</button>
+            <button type="button" class="opt" data-v="Marine air conditioning">Marine air conditioning</button>
+            <button type="button" class="opt" data-v="Tower / rocket launchers">Tower / rocket launchers</button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="conf__out" aria-live="polite">
+        <div class="conf__card">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__rule"></span>Your specification</p>
+          <h3 class="conf__title" id="confTitle">Halul 36</h3>
+          <div class="conf__img"><img id="confImg" src="img/m36.jpg" alt="" loading="lazy"></div>
+          <dl class="conf__dl" id="confDl"></dl>
+          <p class="conf__hint mono" id="confHint"></p>
+          <div class="conf__btns">
+            <button class="btn btn--solid" type="button" id="confSend">Send this to the yard <i class="arr"></i></button>
+            <button class="btn btn--ghost btn--sm" type="button" id="confCopy">Copy summary</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE ============ -->
+<section class="sec service" id="service">
+  <div class="wrap">
+    <div class="sechead rv">
+      <p class="eyebrow"><span class="eyebrow__rule"></span>Section four &nbsp;·&nbsp; Service &amp; refit</p>
+      <h2 class="h2">A boat is sold once.<br>It is serviced for the next fifteen years.</h2>
+      <p class="lead">We opened these hulls when we built them, so we know what is behind the lining. We service Halul craft and other builders' boats alike — assessment before any quotation.</p>
+    </div>
+    <div class="svcgrid" id="svcGrid"></div>
+
+    <div class="care rv">
+      <h3 class="h3">Three levels of ongoing care</h3>
+      <div class="caregrid" id="careGrid"></div>
+    </div>
+
+    <div class="warr rv">
+      <h3 class="h3">Warranty</h3>
+      <div class="warrtbl" id="warrTbl"></div>
+      <p class="fine">Conditional on the vessel being maintained to the schedule issued at handover and operated within its design parameters. Antifouling, anodes, filters, impellers and fluids are maintenance items. Periods are confirmed in the build contract.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / PROOF ============ -->
+<section class="sec sec--dark about" id="about">
+  <canvas class="secwave" data-wave aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="grid2 grid2--rev">
+      <div class="rv">
+        <p class="eyebrow"><span class="eyebrow__rule"></span>Since 2004</p>
+        <h2 class="h2">From pearling dhow<br>to precision craft.</h2>
+        <p>Qatar did not learn boatbuilding recently. For most of its history the peninsula's economy was carried on wooden hulls — the pearling fleets that worked the banks toward Bahrain, the trading dhows along the littoral, the sambuks that fed the coastal towns. The craft was oral, generational and unforgiving.</p>
+        <p>What changed in the late twentieth century was material, not mindset. Glass-reinforced plastic replaced teak and shisham; moulds replaced adzes. The question a Qatari builder answers has not changed: will this hull look after the people in it, in this sea, in this heat, for a very long time?</p>
+        <p>The name is taken from Halul Island, the limestone outcrop ninety kilometres offshore that has been a marker for the peninsula's mariners for centuries. A point of reference in open water — an appropriate name for a yard whose work is judged offshore.</p>
+      </div>
+      <div class="rv rv--d1">
+        <ol class="tline" id="tline"></ol>
+      </div>
+    </div>
+
+    <div class="disc rv">
+      <h3 class="h3">Six disciplines, one crew</h3>
+      <div class="discgrid" id="discGrid"></div>
+    </div>
+
+    <div class="std rv">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__rule"></span>Standards referenced</p>
+        <p class="std__t">Where an owner or insurer requires it, we build and document to <b>ISO 12215</b> for hull construction and scantlings, <b>ISO 12217</b> for stability and buoyancy, and relevant <b>ABYC</b> guidance for electrical and fuel systems. Government commissions are built to the contracting authority's own acceptance standard.</p>
+      </div>
+      <p class="std__note">We do not claim third-party certification we do not hold. Where a specific certification, class notation or flag-state approval is required for your intended use, insurance or registration, tell us at enquiry stage and we will confirm in writing what can be provided, by whom, and at what cost, before you sign anything.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="sec gal" id="gallery">
+  <div class="wrap">
+    <div class="sechead sechead--row rv">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__rule"></span>The yard at work</p>
+        <h2 class="h2">Hulls on home water.</h2>
+      </div>
+      <a class="btn btn--ghost" href="gallery.html">Photo &amp; video gallery <i class="arr"></i></a>
+    </div>
+  </div>
+  <div class="galgrid" id="galGrid"></div>
+  <div class="wrap">
+    <p class="galmore rv">
+      <a class="lnk" href="gallery.html">See the full gallery &mdash; the fleet, the build, shows and life on the water <i class="arr"></i></a>
+    </p>
+  </div>
+</section>
+
+<!-- ============ DOWNLOADS ============ -->
+<section class="sec dl" id="downloads">
+  <div class="wrap">
+    <div class="dlgrid">
+      <div class="dlcard rv">
+        <span class="dlcard__k mono">PDF &nbsp;·&nbsp; 12 pages &nbsp;·&nbsp; 2 MB</span>
+        <h3>Company profile</h3>
+        <p>Who we are, the yard, capability, the current range and lifetime care. The document to send ahead of a meeting.</p>
+        <button class="btn btn--solid" data-gate="profile">Download the profile <i class="arr"></i></button>
+      </div>
+      <div class="dlcard rv rv--d1">
+        <span class="dlcard__k mono">PDF &nbsp;·&nbsp; 23 pages &nbsp;·&nbsp; 4 MB</span>
+        <h3>The Halul Book</h3>
+        <p>The full brochure: craftsmanship, hull engineering, every model's particulars, the build journey and aftercare.</p>
+        <button class="btn btn--solid" data-gate="brochure">Download the brochure <i class="arr"></i></button>
+      </div>
+      <div class="dlcard dlcard--alt rv rv--d2">
+        <span class="dlcard__k mono">By appointment</span>
+        <h3>Visit the yard</h3>
+        <p>Stand next to a hull halfway through lamination. Very little of what matters about a boat survives a brochure.</p>
+        <button class="btn btn--ghost" data-enquire="I'd like to arrange a visit to the yard.">Arrange a visit <i class="arr"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec sec--dark contact" id="contact">
+  <div class="contact__bg"><img src="img/w-52.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="grid2">
+      <div class="rv">
+        <p class="eyebrow"><span class="eyebrow__rule"></span>Come to the yard</p>
+        <h2 class="h2">Tell us how you'll<br>actually use her.</h2>
+        <p class="lead">Not the exceptional trip — the ordinary one. That answer sets layout, seating and shade more than any styling preference does.</p>
+        <ul class="cinfo">
+          <li><span class="mono">Boatyard</span><b>New Industrial Area, Doha<br>State of Qatar · Al Wakrah · Al Rayyan</b></li>
+          <li class="cinfo--big"><span class="mono">Telephone</span><b><a href="tel:+97470705351">+974 7070 5351</a></b></li>
+          <li><span class="mono">Email</span><b><a href="mailto:halulboats@gmail.com">halulboats@gmail.com</a></b></li>
+          <li><span class="mono">Visits</span><b>Sunday to Thursday, by appointment</b></li>
+        </ul>
+      </div>
+      <div class="rv rv--d1">
+        <form class="form" id="enqForm" novalidate>
+          <div class="f2">
+            <label class="fld"><span>Name</span><input id="fName" type="text" autocomplete="name" required></label>
+            <label class="fld"><span>Email</span><input id="fEmail" type="email" autocomplete="email" required></label>
+          </div>
+          <div class="f2">
+            <label class="fld"><span>Telephone</span><input id="fTel" type="tel" autocomplete="tel"></label>
+            <label class="fld"><span>I'm interested in</span>
+              <select id="fTopic">
+                <option>A new build</option>
+                <option>Service or repair</option>
+                <option>Refit or repower</option>
+                <option>Government / commercial</option>
+                <option>The company profile</option>
+                <option>General enquiry</option>
+              </select>
+            </label>
+          </div>
+          <label class="fld"><span>Your message</span><textarea id="fMsg" rows="5" placeholder="Length you have in mind, how you'll use the boat, where it will be berthed, and a budget range if you have one."></textarea></label>
+          <div class="formfoot">
+            <button class="btn btn--solid" type="submit">Send enquiry <i class="arr"></i></button>
+            <p class="fine" id="formNote">We reply within one working day.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seascape" aria-hidden="true">
+  <svg class="sea__bg" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="seaSky" x1="0" y1="0" x2="0" y2="1">
+        <stop class="sea__sky0" offset="0"/><stop class="sea__sky1" offset="1"/>
+      </linearGradient>
+      <radialGradient id="seaGlow" cx=".5" cy=".5" r=".5">
+        <stop class="sea__glow0" offset="0"/><stop class="sea__glow1" offset="1"/>
+      </radialGradient>
+    </defs>
+    <rect x="0" y="0" width="1440" height="300" fill="url(#seaSky)"/>
+    <ellipse class="sea__sun" cx="1150" cy="100" rx="230" ry="155" fill="url(#seaGlow)"/>
+    <circle class="sea__disc" cx="1150" cy="96" r="25"/>
+    <path class="sea__horizon" d="M0,100h1440"/>
+      <g class="sea__w sea__w--3">
+        <path d="M0,122.5 L24,124.9 L48,125.9 L72,125.6 L96,124.4 L120,123.1 L144,122.1 L168,122.0 L192,122.8 L216,124.3 L240,126.1 L264,127.4 L288,127.7 L312,126.7 L336,124.1 L360,120.3 L384,115.9 L408,111.6 L432,108.3 L456,106.3 L480,106.0 L504,107.2 L528,109.3 L552,111.8 L576,113.9 L600,115.2 L624,115.5 L648,115.0 L672,114.1 L696,113.4 L720,113.5 L744,114.9 L768,117.5 L792,121.0 L816,125.0 L840,128.5 L864,131.0 L888,131.9 L912,131.1 L936,128.8 L960,125.5 L984,122.0 L1008,118.8 L1032,116.7 L1056,115.7 L1080,115.7 L1104,116.4 L1128,117.1 L1152,117.2 L1176,116.3 L1200,114.4 L1224,111.7 L1248,108.8 L1272,106.3 L1296,105.0 L1320,105.2 L1344,107.1 L1368,110.4 L1392,114.6 L1416,118.9 L1440,122.5 L1440,300 L0,300 Z"/>
+        <path d="M0,122.5 L24,124.9 L48,125.9 L72,125.6 L96,124.4 L120,123.1 L144,122.1 L168,122.0 L192,122.8 L216,124.3 L240,126.1 L264,127.4 L288,127.7 L312,126.7 L336,124.1 L360,120.3 L384,115.9 L408,111.6 L432,108.3 L456,106.3 L480,106.0 L504,107.2 L528,109.3 L552,111.8 L576,113.9 L600,115.2 L624,115.5 L648,115.0 L672,114.1 L696,113.4 L720,113.5 L744,114.9 L768,117.5 L792,121.0 L816,125.0 L840,128.5 L864,131.0 L888,131.9 L912,131.1 L936,128.8 L960,125.5 L984,122.0 L1008,118.8 L1032,116.7 L1056,115.7 L1080,115.7 L1104,116.4 L1128,117.1 L1152,117.2 L1176,116.3 L1200,114.4 L1224,111.7 L1248,108.8 L1272,106.3 L1296,105.0 L1320,105.2 L1344,107.1 L1368,110.4 L1392,114.6 L1416,118.9 L1440,122.5 L1440,300 L0,300 Z" transform="translate(1440,0)"/>
+      </g>
+      <g class="sea__w sea__w--2">
+        <path d="M0,153.2 L24,153.9 L48,151.1 L72,145.1 L96,137.5 L120,130.7 L144,127.1 L168,127.4 L192,130.9 L216,135.5 L240,139.1 L264,140.5 L288,140.0 L312,139.1 L336,139.7 L360,142.9 L384,148.4 L408,154.2 L432,158.1 L456,158.3 L480,154.5 L504,147.9 L528,141.0 L552,136.0 L576,134.1 L600,134.8 L624,136.5 L648,137.4 L672,136.3 L696,133.5 L720,130.8 L744,130.1 L768,132.9 L792,138.9 L816,146.5 L840,153.3 L864,156.9 L888,156.6 L912,153.1 L936,148.5 L960,144.9 L984,143.5 L1008,144.0 L1032,144.9 L1056,144.3 L1080,141.1 L1104,135.6 L1128,129.8 L1152,125.9 L1176,125.7 L1200,129.5 L1224,136.1 L1248,143.0 L1272,148.0 L1296,149.9 L1320,149.2 L1344,147.5 L1368,146.6 L1392,147.7 L1416,150.5 L1440,153.2 L1440,300 L0,300 Z"/>
+        <path d="M0,153.2 L24,153.9 L48,151.1 L72,145.1 L96,137.5 L120,130.7 L144,127.1 L168,127.4 L192,130.9 L216,135.5 L240,139.1 L264,140.5 L288,140.0 L312,139.1 L336,139.7 L360,142.9 L384,148.4 L408,154.2 L432,158.1 L456,158.3 L480,154.5 L504,147.9 L528,141.0 L552,136.0 L576,134.1 L600,134.8 L624,136.5 L648,137.4 L672,136.3 L696,133.5 L720,130.8 L744,130.1 L768,132.9 L792,138.9 L816,146.5 L840,153.3 L864,156.9 L888,156.6 L912,153.1 L936,148.5 L960,144.9 L984,143.5 L1008,144.0 L1032,144.9 L1056,144.3 L1080,141.1 L1104,135.6 L1128,129.8 L1152,125.9 L1176,125.7 L1200,129.5 L1224,136.1 L1248,143.0 L1272,148.0 L1296,149.9 L1320,149.2 L1344,147.5 L1368,146.6 L1392,147.7 L1416,150.5 L1440,153.2 L1440,300 L0,300 Z" transform="translate(1440,0)"/>
+      </g>
+  </svg>
+  <svg class="sea__fg" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax meet">
+    <g class="sea__gulls">
+      <path class="sea__gull sea__gull--a" d="M980,44q8,-7 15,0q7,-7 15,0"/>
+      <path class="sea__gull sea__gull--b" d="M1046,66q6,-5 11,0q5,-5 11,0"/>
+      <path class="sea__gull sea__gull--c" d="M922,74q5,-4 9,0q4,-4 9,0"/>
+    </g>
+    <g class="sea__craft" transform="translate(330,152)">
+      <g class="sea__bob">
+        <path class="sea__wake" d="M-236,6h78M-214,14h132M-180,22h94M-134,30h62"/>
+        <path class="sea__hull" d="M-152,-30h-38v26h8l3 12h8l3-12h16z" opacity=".6"/>
+        <path class="sea__hull" d="M-152,-33h-17q-5 0-5 5v20q0 5 5 5h4l3 13h9l3-13h5q5 0 5-5v-20q0-5-5-5z"/>
+        <path class="sea__hull" d="M-152,-34C-60,-41 72,-47 176,-58C174,-40 171,-15 165,-3L-152,-5Z"/>
+        <path class="sea__stripe" d="M-150,-29C-58,-36 70,-42 173,-53l1,8C71,-34 -56,-28 -148,-21Z"/>
+        <path class="sea__hull" d="M-34,-38v-28h54l10 28z"/>
+        <path class="sea__glass" d="M17,-65h5l9 25h-5z"/>
+        <path class="sea__hull" d="M-52,-71h98v7h-98z"/>
+        <path class="sea__hull" d="M-46,-66h5v26h-5zM36,-66h5v24h-5z"/>
+        <path class="sea__rig" d="M-14,-71v-17M-14,-88h17M6,-95v10M-32,-71v-23"/>
+        <circle class="sea__lamp" cx="-14" cy="-96" r="3.6"/>
+        <path class="sea__rig" d="M-64,-36l-17,-27M-56,-36l-11,-29"/>
+        <image class="sea__badge" href="img/logo-mark.png" x="22" y="-26" width="74" height="18" transform="rotate(-3.4 63 -16.5)"/>
+      </g>
+    </g>
+  </svg>
+  <svg class="sea__front" viewBox="0 0 1440 300" preserveAspectRatio="none">
+      <g class="sea__w sea__w--1">
+        <path d="M0,167.7 L24,163.9 L48,157.6 L72,151.4 L96,148.7 L120,151.1 L144,156.9 L168,163.1 L192,167.2 L216,169.2 L240,171.5 L264,175.8 L288,182.1 L312,187.9 L336,190.2 L360,187.8 L384,182.7 L408,178.2 L432,176.8 L456,178.3 L480,180.2 L504,180.0 L528,177.3 L552,174.2 L576,173.1 L600,175.0 L624,177.9 L648,178.6 L672,175.1 L696,168.2 L720,161.0 L744,156.5 L768,155.5 L792,156.4 L816,156.7 L840,155.4 L864,154.0 L888,155.3 L912,161.0 L936,169.7 L960,178.2 L984,183.3 L1008,184.2 L1032,182.9 L1056,182.2 L1080,183.5 L1104,185.6 L1128,185.9 L1152,183.0 L1176,177.8 L1200,173.4 L1224,172.5 L1248,175.3 L1272,179.2 L1296,181.1 L1320,179.3 L1344,175.0 L1368,170.9 L1392,168.9 L1416,168.7 L1440,167.7 L1440,300 L0,300 Z"/>
+        <path d="M0,167.7 L24,163.9 L48,157.6 L72,151.4 L96,148.7 L120,151.1 L144,156.9 L168,163.1 L192,167.2 L216,169.2 L240,171.5 L264,175.8 L288,182.1 L312,187.9 L336,190.2 L360,187.8 L384,182.7 L408,178.2 L432,176.8 L456,178.3 L480,180.2 L504,180.0 L528,177.3 L552,174.2 L576,173.1 L600,175.0 L624,177.9 L648,178.6 L672,175.1 L696,168.2 L720,161.0 L744,156.5 L768,155.5 L792,156.4 L816,156.7 L840,155.4 L864,154.0 L888,155.3 L912,161.0 L936,169.7 L960,178.2 L984,183.3 L1008,184.2 L1032,182.9 L1056,182.2 L1080,183.5 L1104,185.6 L1128,185.9 L1152,183.0 L1176,177.8 L1200,173.4 L1224,172.5 L1248,175.3 L1272,179.2 L1296,181.1 L1320,179.3 L1344,175.0 L1368,170.9 L1392,168.9 L1416,168.7 L1440,167.7 L1440,300 L0,300 Z" transform="translate(1440,0)"/>
+      </g>
+  </svg>
+</div>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <img class="lg-ink" src="img/logo-dark.png" alt="Halul Boats">
+      <img class="lg-pale" src="img/logo-light.png" alt="" aria-hidden="true">
+      <p>Boat builder, service yard and refit house. New Industrial Area, Doha, State of Qatar.</p>
+      <a class="foot__tel" href="tel:+97470705351">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 16.9v2.9a1.9 1.9 0 0 1-2.1 1.9 19 19 0 0 1-8.3-2.9 18.6 18.6 0 0 1-5.8-5.8A19 19 0 0 1 2.4 4.6 1.9 1.9 0 0 1 4.3 2.5h2.9a1.9 1.9 0 0 1 1.9 1.6c.1 1 .4 1.9.7 2.8a1.9 1.9 0 0 1-.4 2L8.2 10a15.2 15.2 0 0 0 5.8 5.8l1.1-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.8.7a1.9 1.9 0 0 1 1.6 2Z"/></svg>
+        +974 7070 5351
+      </a>
+      <p class="foot__strap mono">Built for the rough seas · Built for greater days</p>
+    </div>
+    <nav class="foot__nav" aria-label="Footer">
+      <div><b>Fleet</b><a href="#model-33">Halul 33</a><a href="#model-36">Halul 36</a><a href="#model-38">Halul 38</a><a href="#model-40">Halul 40</a><a href="#model-44">Halul 44</a><a href="#model-52">Halul 52</a></div>
+      <div><b>Company</b><a href="#about">About</a><a href="#craft">Craft &amp; engineering</a><a href="#gulf">The Gulf</a><a href="#journey">Build journey</a><a href="#buildup">Layer by layer</a><a href="gallery.html">Gallery</a></div>
+      <div><b>Owners</b><a href="#service">Service &amp; refit</a><a href="#configure">Design yours</a><a href="#downloads">Downloads</a><a href="#contact">Contact</a></div>
+    </nav>
+  </div>
+  <div class="wrap foot__end">
+    <span>© 2026 Halul Boats · 100% Qatari owned</span>
+    <span>Specifications subject to confirmation at contract</span>
+    <a class="totop" href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
+  </div>
+</footer>
+
+</main>
+
+<!-- ============ MODEL DRAWER ============ -->
+<div class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Model details">
+  <div class="drawer__scrim" data-close></div>
+  <div class="drawer__panel" id="drawerPanel"></div>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photograph">
+  <button class="lb__x" data-close aria-label="Close">✕</button>
+  <button class="lb__n" data-lb="-1" aria-label="Previous">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb__n lb__n--r" data-lb="1" aria-label="Next">›</button>
+</div>
+
+<!-- ============ ENQUIRY MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enquiry">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__box">
+    <button class="modal__x" data-close aria-label="Close">✕</button>
+    <p class="eyebrow eyebrow--light"><span class="eyebrow__rule"></span>Enquiry</p>
+    <h3 class="h3" id="modalTitle">Talk to the yard</h3>
+    <form id="modalForm" novalidate>
+      <div class="f2">
+        <label class="fld"><span>Name</span><input id="mName" type="text" autocomplete="name" required></label>
+        <label class="fld"><span>Email</span><input id="mEmail" type="email" autocomplete="email" required></label>
+      </div>
+      <label class="fld"><span>Message</span><textarea id="mMsg" rows="5"></textarea></label>
+      <div class="formfoot">
+        <button class="btn btn--solid" type="submit">Send <i class="arr"></i></button>
+        <button class="btn btn--ghost btn--sm" type="button" id="mCopy">Copy message</button>
+      </div>
+      <p class="fine" id="mNote"></p>
+    </form>
+  </div>
+</div>
+
+
+<!-- ============ DOWNLOAD GATE ============ -->
+<div class="modal" id="gate" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="modal__scrim" data-gclose></div>
+  <div class="modal__box">
+    <button class="modal__x" data-gclose aria-label="Close">&#10005;</button>
+
+    <div id="gateAsk">
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__rule"></span><span id="gateKind">Company profile</span></p>
+      <h3 class="h3" id="gateTitle">Where should we send it?</h3>
+      <p class="fine gate__why">Your name and email let us send the right version and follow up if you have questions. Nothing else, and no list.</p>
+      <form id="gateForm" novalidate>
+        <div class="f2">
+          <label class="fld"><span>Name <i class="req">required</i></span><input id="gName" type="text" autocomplete="name" required></label>
+          <label class="fld"><span>Email <i class="req">required</i></span><input id="gEmail" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="f2">
+          <label class="fld"><span>Company <i class="opt">optional</i></span><input id="gCo" type="text" autocomplete="organization"></label>
+          <label class="fld"><span>Telephone <i class="opt">optional</i></span><input id="gTel" type="tel" autocomplete="tel"></label>
+        </div>
+        <label class="fld"><span>What are you looking at? <i class="opt">optional</i></span>
+          <select id="gInt">
+            <option value="">Not sure yet</option>
+            <option>A new build for private use</option>
+            <option>A government or commercial order</option>
+            <option>Service, refit or repower</option>
+            <option>Supplier or partnership</option>
+          </select>
+        </label>
+        <div class="formfoot">
+          <button class="btn btn--solid" type="submit">Get the PDF <i class="arr"></i></button>
+          <p class="fine" id="gNote"></p>
+        </div>
+      </form>
+    </div>
+
+    <div id="gateDone" hidden>
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__rule"></span>Ready</p>
+      <h3 class="h3">Your download has started.</h3>
+      <p class="fine">If it didn't, use the button below. We have your details and someone from the yard will follow up within one working day.</p>
+      <p class="gate__file"><a class="btn btn--solid" id="gateLink" href="#" download>Download again <i class="arr"></i></a></p>
+      <p class="fine">Questions in the meantime: <a href="tel:+97470705351">+974 7070 5351</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STICKY CONTACT DOCK ============ -->
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="dock__tel" href="tel:+97470705351">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 16.9v2.9a1.9 1.9 0 0 1-2.1 1.9 19 19 0 0 1-8.3-2.9 18.6 18.6 0 0 1-5.8-5.8A19 19 0 0 1 2.4 4.6 1.9 1.9 0 0 1 4.3 2.5h2.9a1.9 1.9 0 0 1 1.9 1.6c.1 1 .4 1.9.7 2.8a1.9 1.9 0 0 1-.4 2L8.2 10a15.2 15.2 0 0 0 5.8 5.8l1.1-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.8.7a1.9 1.9 0 0 1 1.6 2Z"/></svg>
+    <span>Talk to the yard&nbsp;·&nbsp;</span>+974 7070 5351
+  </a>
+  <span class="dock__sep" aria-hidden="true"></span>
+  <button class="btn btn--solid btn--sm" data-enquire="General enquiry">Enquire <i class="arr"></i></button>
+</div>
+
+<script src="js/site.js"></script>
+
+<!-- client review: layout switcher -->
+<style>
+.lsw{position:fixed;left:18px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:2px;
+  padding:5px;border-radius:999px;background:rgba(10,14,18,.86);backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:"IBM Plex Mono",ui-monospace,monospace}
+.lsw span{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.42);padding:0 9px 0 11px}
+.lsw a{display:block;padding:7px 15px;border-radius:999px;font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.66);transition:.22s}
+.lsw a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.lsw a.on{background:#B11A49;color:#fff}
+@media (max-width:700px){.lsw{left:50%;transform:translateX(-50%);bottom:12px}.lsw span{display:none}}
+@media print{.lsw{display:none}}
+</style>
+<nav class="lsw" aria-label="Layout versions">
+  <span>Layout</span>
+  <a href="layout-a/index.html">A</a>
+  <a href="layout-b/index.html">B</a>
+</nav>
+</body>
+</html>
