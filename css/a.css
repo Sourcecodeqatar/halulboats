@@ -202,3 +202,34 @@
 @media (max-width:1180px){ .nav>li>a{padding:11px 11px;font-size:.86rem} }
 @media (max-width:1000px){ .nav{display:none} .mast{height:72px} }
 @media (max-width:640px){ .mast{height:62px} }
+
+/* configurator surfaces on paper */
+:root[data-skin="a"] .stage__box,
+:root[data-skin="a"][data-theme="light"] .stage__box{background:#F8F5F0}
+:root[data-skin="a"][data-theme="dark"] .stage__box{background:#0E1A20}
+:root[data-skin="a"] .stage__hud{background:var(--sunk)}
+:root[data-skin="a"] .stage__hud b{color:var(--foam)}
+:root[data-skin="a"] .vbtn{border-color:rgba(12,34,46,.22);background:rgba(255,255,255,.78);color:#0B1920}
+:root[data-skin="a"][data-theme="dark"] .vbtn{border-color:rgba(255,255,255,.2);background:rgba(5,8,10,.55);color:#E8E3DB}
+:root[data-skin="a"] .vbtn:hover,:root[data-skin="a"] .vbtn.on{background:var(--crimson);border-color:var(--crimson);color:#fff}
+
+/* journey, call band and downloads on paper */
+:root[data-skin="a"] .jrn__spine i{background:linear-gradient(180deg,var(--brass),var(--crimson))}
+:root[data-skin="a"] .jrn__node{background:var(--deep)}
+:root[data-skin="a"] .jrn__i.in .jrn__node{border-color:var(--crimson)}
+:root[data-skin="a"] .jrn__i.in .jrn__node b{color:var(--crimson)}
+:root[data-skin="a"] .jrn__i.now .jrn__node{background:var(--crimson);border-color:var(--crimson)}
+:root[data-skin="a"] .jrn__i.now .jrn__node b{color:#fff}
+:root[data-skin="a"] .jrn__card{border-radius:var(--card-r);box-shadow:var(--shadow-s)}
+:root[data-skin="a"] .jrn__i.now .jrn__card{border-color:var(--crimson);box-shadow:var(--shadow)}
+:root[data-skin="a"] .jrn__ic{border-radius:8px}
+:root[data-skin="a"] .jrn__ic svg{stroke:var(--crimson)}
+:root[data-skin="a"] .jrn__out{color:var(--brass)!important;background:none}
+:root[data-skin="a"] .jrn__out i{background:var(--brass)}
+:root[data-skin="a"] .jrnbar{border-radius:999px;box-shadow:var(--shadow-s)}
+:root[data-skin="a"] .jrnbar__l b{color:var(--crimson);background:none}
+:root[data-skin="a"] .jrnbar__track i{background:var(--crimson)}
+:root[data-skin="a"] .callband{background:var(--deep)}
+:root[data-skin="a"] .dlc{border-radius:var(--card-r);box-shadow:var(--shadow-s)}
+:root[data-skin="a"] .dlc:hover{border-color:var(--crimson);box-shadow:var(--shadow)}
+:root[data-skin="a"] .dlc__l li::before{background:var(--crimson)}
