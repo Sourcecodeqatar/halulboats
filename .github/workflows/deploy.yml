@@ -4,10 +4,9 @@ name: Deploy to sourcecode.qa
 # Nothing is built — this is a static site, so the repo contents
 # are the deployed artefact.
 
+# Manual only: the live preview is hosted on Cloudflare (see wrangler.jsonc).
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:        # lets you redeploy by hand from the Actions tab
+  workflow_dispatch:
 
 concurrency:
   group: deploy-production
